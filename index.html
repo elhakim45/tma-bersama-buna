@@ -168,6 +168,73 @@
       .paket-actions { margin-top: auto; padding-top: 26px; display: grid; gap: 12px; }
       .paket-actions .btn { width: 100%; }
       .admin-link { text-align: center; font-weight: 700; font-size: 15.5px; padding: 6px 0; }
+
+      /* Panel kode laporan lengkap ST-30 Pro */
+      .laporan-kode-panel {
+        margin-top: 20px; background: var(--cream-deep);
+        border: 2px solid var(--line); border-radius: 14px;
+        padding: 20px;
+      }
+      .paket-card .laporan-kode-panel h4 {
+        margin: 0 0 8px; font-size: 18px; letter-spacing: 0;
+        text-transform: none; line-height: 1.35;
+      }
+      .laporan-kode-panel p { margin: 0 0 16px; font-size: 15px; line-height: 1.55; }
+      .laporan-kode-form { display: grid; gap: 12px; }
+      .laporan-kode-form .btn { width: 100%; border: none; }
+      #kodeLaporan {
+        text-transform: uppercase; letter-spacing: .06em; font-weight: 700;
+      }
+      .laporan-kode-status {
+        border-radius: 12px; padding: 13px 16px; margin: 14px 0 0;
+        font-size: 14.5px; line-height: 1.55;
+      }
+      .laporan-kode-status.info { background: #fff; color: var(--ink); }
+      .laporan-kode-status.error { background: var(--terra-tint); color: var(--terra-dark); }
+      .laporan-kode-status.ok { background: #E4F2E7; color: #1E5631; }
+
+      /* Laporan lengkap hasil verifikasi kode */
+      .laporan-lengkap {
+        margin-top: 34px; background: var(--card);
+        border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 34px 36px 36px;
+      }
+      .laporan-sampul {
+        background: var(--green); color: #F3EAF8; border-radius: var(--radius);
+        padding: 30px 32px 32px; margin-bottom: 26px;
+      }
+      .laporan-sampul .akses-badge { margin-bottom: 16px; }
+      .laporan-sampul h3 {
+        color: #FFF8FC; font-size: clamp(28px, 4.6vw, 40px);
+        font-weight: 800; margin-bottom: 10px;
+      }
+      .laporan-sampul h3:focus { outline: none; }
+      .laporan-sampul .nama-peserta {
+        color: #F9CDE2; font-size: clamp(20px, 3.4vw, 26px);
+        font-weight: 800; margin: 0 0 8px;
+      }
+      .laporan-sampul p { margin: 0; color: #E6D8F0; font-size: 16px; max-width: 44em; }
+      .laporan-actions {
+        display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 28px;
+      }
+      .laporan-actions .btn { border: none; }
+      .laporan-actions .btn-ghost { border: 2px solid var(--green); }
+      .laporan-pdf-status { margin-bottom: 26px; }
+      .laporan-seksi { margin-top: 38px; }
+      .laporan-seksi:first-of-type { margin-top: 0; }
+      .laporan-definisi-badge {
+        display: inline-block; vertical-align: 2px; margin-left: 8px;
+        border-radius: 999px; padding: 3px 10px;
+        font-size: 11.5px; font-weight: 800; letter-spacing: .04em;
+        text-transform: uppercase;
+      }
+      .laporan-definisi-badge.utama { background: var(--terra); color: #FFF8FC; }
+      .laporan-definisi-badge.lemah { background: var(--ink-soft); color: #FFF8FC; }
+      @media (max-width: 820px) {
+        .laporan-lengkap { padding: 24px 20px 28px; }
+        .laporan-sampul { padding: 24px 20px 26px; }
+        .laporan-actions .btn { flex: 1 1 100%; }
+      }
       .ph {
         display: inline-block;
         background: var(--terra-tint);
@@ -964,6 +1031,20 @@
               <a class="btn btn-terra" href="#asesmenPaket" data-asesmen-paket="ST-30 Pro">Mulai Asesmen ST-30 Pro</a>
               <a class="admin-link" href="#daftar" data-paket="ST-30 Pro">Belum punya kode? Daftar ST-30 Pro</a>
             </div>
+
+            <div class="laporan-kode-panel">
+              <h4>Sudah membayar? Masukkan kode laporan dari admin</h4>
+              <p>Kode ini khusus membuka <strong>Laporan Lengkap ST-30 Pro</strong> dari hasil ST-30 gratis yang sudah kamu kerjakan.</p>
+              <form class="laporan-kode-form" id="formKodeLaporan" novalidate>
+                <div class="field" id="kodeLaporanField">
+                  <label for="kodeLaporan">Kode laporan <span class="req">*</span></label>
+                  <input type="text" id="kodeLaporan" name="kodeLaporan" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="Masukkan kode laporanmu" />
+                  <p class="err" id="kodeLaporanErr">Kode laporan wajib diisi.</p>
+                </div>
+                <button type="submit" class="btn btn-terra" id="btnKodeLaporan">Buka Laporan Lengkap</button>
+              </form>
+              <div class="laporan-kode-status info" id="kodeLaporanStatus" role="status" aria-live="polite" hidden></div>
+            </div>
           </article>
 
           <article class="paket-card">
@@ -1021,6 +1102,9 @@
         </div>
 
         <p class="akses-link-row">Sudah membayar ST-30 Pro? <a href="#akses">Masukkan kode akses untuk membuka paketmu</a></p>
+
+        <!-- Laporan lengkap hanya dirender setelah kode laporan terverifikasi server. -->
+        <div class="laporan-lengkap" id="laporanLengkap" hidden></div>
       </div>
     </section>
 
@@ -1920,6 +2004,91 @@
             y += tinggi;
           }
 
+          // Peta roda 30 tipologi; dataPeta: {utama:[nama], lemah:[nama]}
+          function petaRodaPdf(dataPeta) {
+            var TIPE = window.TMA_TIPE || [], KLASTER = window.TMA_KLASTER || {};
+            if (!TIPE.length || !dataPeta) return;
+            var warnaKlaster = {
+              "Headman": [194, 67, 123], "Networking": [224, 123, 57],
+              "Servicing": [62, 155, 107], "Thinking": [46, 111, 183],
+              "Reasoning": [91, 140, 90], "Generating Idea": [138, 95, 191],
+              "Elementary": [201, 162, 39], "Technical": [74, 111, 165]
+            };
+            var utama = {}, lemah = {};
+            (dataPeta.utama || []).forEach(function (n) { utama[n] = true; });
+            (dataPeta.lemah || []).forEach(function (n) { lemah[n] = true; });
+            var urutan = [];
+            Object.keys(KLASTER).forEach(function (k) {
+              TIPE.filter(function (t) { return t.klaster === k; })
+                .forEach(function (t) { urutan.push(t); });
+            });
+            if (urutan.length !== 30) urutan = TIPE.slice();
+
+            var tinggi = 128;
+            cukup(tinggi + 4);
+            var cx = 105, cy = y + 62, rDalam = 25, rLuar = 43;
+            var langkah = 2 * Math.PI / urutan.length;
+            function titik(r, sudut) {
+              return [cx + r * Math.cos(sudut), cy + r * Math.sin(sudut)];
+            }
+            function segmen(r1, r2, a1, a2, warnaIsi) {
+              var pts = [], i, sudut;
+              for (i = 0; i <= 4; i++) {
+                sudut = a1 + (a2 - a1) * i / 4;
+                pts.push(titik(r2, sudut));
+              }
+              for (i = 4; i >= 0; i--) {
+                sudut = a1 + (a2 - a1) * i / 4;
+                pts.push(titik(r1, sudut));
+              }
+              isi(warnaIsi); garis(PUTIH); doc.setLineWidth(0.35);
+              var rel = pts.slice(1).map(function (pt, j) {
+                return [pt[0] - pts[j][0], pt[1] - pts[j][1]];
+              });
+              doc.lines(rel, pts[0][0], pts[0][1], [1, 1], "FD", true);
+            }
+
+            var idx = 0;
+            Object.keys(KLASTER).forEach(function (k) {
+              var jumlah = TIPE.filter(function (t) { return t.klaster === k; }).length;
+              if (!jumlah) return;
+              segmen(44.5, 47,
+                -Math.PI / 2 + idx * langkah + 0.012,
+                -Math.PI / 2 + (idx + jumlah) * langkah - 0.012,
+                warnaKlaster[k] || UNGU_SOFT);
+              idx += jumlah;
+            });
+            urutan.forEach(function (t, i) {
+              var a1 = -Math.PI / 2 + i * langkah + 0.014;
+              var a2 = -Math.PI / 2 + (i + 1) * langkah - 0.014;
+              var aktif = !!utama[t.nama], areaLemah = !!lemah[t.nama];
+              segmen(rDalam, rLuar, a1, a2,
+                aktif ? PINK : areaLemah ? [176, 168, 190] : [233, 222, 243]);
+              var tengah = (a1 + a2) / 2;
+              var lp = titik(50.5, tengah);
+              var derajat = tengah * 180 / Math.PI;
+              var balik = derajat > 90 || derajat < -90;
+              var rotasi = balik ? derajat + 180 : derajat;
+              font(aktif ? "bold" : "normal", 7.1);
+              warna(aktif ? PINK_GELAP : INK_SOFT);
+              var label = bersih(t.nama);
+              var lebarLabel = doc.getTextWidth(label);
+              var radRotasi = rotasi * Math.PI / 180;
+              var mulaiX = balik ? lp[0] - Math.cos(radRotasi) * lebarLabel : lp[0];
+              var mulaiY = balik ? lp[1] - Math.sin(radRotasi) * lebarLabel : lp[1];
+              doc.text(label, mulaiX, mulaiY, { angle: -rotasi });
+            });
+            isi(UNGU); doc.circle(cx, cy, rDalam - 2.5, "F");
+            font("bold", 17); warna(PUTIH);
+            doc.text("7", cx, cy - 3.5, { align: "center" });
+            font("bold", 8.5); warna([230, 216, 240]);
+            doc.text("Kekuatan", cx, cy + 2.5, { align: "center" });
+            doc.text("Utama", cx, cy + 7.5, { align: "center" });
+            y += tinggi;
+            para("Merah muda: 7 kekuatan utama. Abu-abu: 5 area lemah. Cincin luar menunjukkan pengelompokan 8 klaster.",
+              { ukuran: 9, warna: INK_SOFT, align: "center", x: 105, jarak: 4 });
+          }
+
           function kartuTipe(r, maks, lengkap) {
             var teksW = W - 46;
             var desc = baris(r.desc || "", teksW, 10);
@@ -2058,6 +2227,12 @@
           y += 2;
           if (data.intro) para(data.intro, { ukuran: 11, jarak: 2 });
 
+          if (data.petaRoda) {
+            judulSeksi("Peta Roda 30 Tipologi",
+              "Seluruh 30 tipologi kekuatan yang dikelompokkan per klaster. Tujuh kekuatan utamamu ditandai warna merah muda.");
+            petaRodaPdf(data.petaRoda);
+          }
+
           // ---------- Ringkasan 7 tipe utama ----------
           if (data.tanpaSkor) {
             judulSeksi("Ringkasan Hasil",
@@ -2100,6 +2275,12 @@
             judulSeksi("Pernyataan yang Kamu Pilih di Tahap 1",
               data.pilihanTahap1.length + " pernyataan yang paling sesuai, terasa natural, dan sering kamu lakukan — dari sinilah 7 kekuatan utamamu ditentukan.");
             daftarBerpoin(data.pilihanTahap1);
+          }
+
+          if (data.rekomendasiPeran && data.rekomendasiPeran.length) {
+            judulSeksi("Rekomendasi Peran Ringkas",
+              "Arah peran yang selaras dengan pola 7 kekuatan utamamu. Gunakan sebagai bahan memilih tugas, proyek, atau arah pengembangan — lalu uji dalam skala kecil.");
+            daftarBerpoin(data.rekomendasiPeran);
           }
 
           if (data.pendukung && data.pendukung.length) {
@@ -2306,7 +2487,7 @@
           }
           if (data.glosarium) {
             var TIPE = window.TMA_TIPE || [], KLASTER = window.TMA_KLASTER || {};
-            judulSeksi("Glosarium 30 Tipe Kekuatan",
+            judulSeksi(data.glosariumRingkas ? "Definisi Ringkas 30 Tipologi" : "Glosarium 30 Tipe Kekuatan",
               "Seluruh 30 tipologi peran menurut klasternya, sebagai bahan membaca laporan dan berdiskusi.");
             Object.keys(KLASTER).forEach(function (k) {
               cukup(20);
@@ -2315,14 +2496,15 @@
               y += 9;
               TIPE.filter(function (t) { return t.klaster === k; }).forEach(function (t) {
                 var desc = baris(t.desc, W - 6, 9.8);
-                var akt = baris("Menghidupkan: " + t.aktivitas + ".", W - 6, 9.8);
+                var akt = data.glosariumRingkas ? []
+                  : baris("Menghidupkan: " + t.aktivitas + ".", W - 6, 9.8);
                 var tinggi = 6 + (desc.length + akt.length) * 4.8 + 4;
                 cukup(tinggi);
                 garis(GARIS); doc.setLineWidth(0.3); isi(PUTIH);
                 doc.roundedRect(L, y, W, tinggi, 2.5, 2.5, "FD");
                 font("bold", 11); warna(UNGU);
                 doc.text(bersih(t.nama), L + 5, y + 6);
-                if (data.skorTipe && data.skorTipe[t.nama] != null) {
+                if (data.maksSkor && data.skorTipe && data.skorTipe[t.nama] != null) {
                   font("bold", 10); warna(PINK_GELAP);
                   doc.text("Skor " + data.skorTipe[t.nama] + "/" + data.maksSkor, R - 5, y + 6, { align: "right" });
                 }
@@ -6429,6 +6611,706 @@
           else if (window.location.hash) section.hidden = true;
         });
         if (window.location.hash === "#admin") bukaAdmin(false);
+      })();
+    </script>
+    <script>
+      (function () {
+        // ===== Laporan Lengkap ST-30 Pro dengan kode dari admin =====
+        // Isi laporan (terutama 5 area lemah) tidak dirender sama sekali
+        // sebelum server memverifikasi kode laporan peserta.
+        var REPORT_ENDPOINT = "https://tsvgrhxlxpvurlomnxoq.supabase.co/functions/v1/admin-submissions";
+        var SUPABASE_KEY = "sb_publishable_uvbxyABXYvPQlEeMpyAqXQ_xrAPMTGU";
+        var TIPE = window.TMA_TIPE || [];
+        var KLASTER = window.TMA_KLASTER || {};
+        var WARNA_KLASTER = {
+          "Headman": "#C2437B", "Networking": "#E07B39", "Servicing": "#3E9B6B",
+          "Thinking": "#2E6FB7", "Reasoning": "#5B8C5A", "Generating Idea": "#8A5FBF",
+          "Elementary": "#C9A227", "Technical": "#4A6FA5"
+        };
+
+        var form = document.getElementById("formKodeLaporan");
+        var input = document.getElementById("kodeLaporan");
+        var field = document.getElementById("kodeLaporanField");
+        var errEl = document.getElementById("kodeLaporanErr");
+        var statusEl = document.getElementById("kodeLaporanStatus");
+        var btnBuka = document.getElementById("btnKodeLaporan");
+        var laporanEl = document.getElementById("laporanLengkap");
+        if (!form || !input || !laporanEl || !TIPE.length) return;
+
+        var TIPE_BY_NAMA = {};
+        TIPE.forEach(function (t) { TIPE_BY_NAMA[t.nama] = t; });
+        var modelAktif = null;
+        var sedangMemeriksa = false;
+
+        function esc(s) {
+          return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+          });
+        }
+        function parseJson(v) {
+          if (typeof v !== "string") return v;
+          try { return JSON.parse(v); } catch (e) { return v; }
+        }
+        function objek(v) {
+          v = parseJson(v);
+          return (v && typeof v === "object" && !Array.isArray(v)) ? v : {};
+        }
+        function teks(v) { return String(v == null ? "" : v).trim(); }
+        function formatTanggal(v, denganJam) {
+          if (!v) return "—";
+          var d = new Date(v);
+          if (isNaN(d.getTime())) return String(v);
+          var hasil = d.toLocaleDateString("id-ID",
+            { day: "numeric", month: "long", year: "numeric" });
+          if (denganJam) {
+            hasil += ", pukul " + d.toLocaleTimeString("id-ID",
+              { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
+          }
+          return hasil;
+        }
+        function formatTanggalLahir(v) {
+          if (!v) return "—";
+          var d = new Date(String(v) + "T00:00:00");
+          if (isNaN(d.getTime())) return String(v);
+          return d.toLocaleDateString("id-ID",
+            { day: "numeric", month: "long", year: "numeric" });
+        }
+        function angkaTeks(v) {
+          return String(Math.round(Number(v) * 100) / 100).replace(".", ",");
+        }
+        function gabungNama(daftar) {
+          var nama = daftar.map(function (x) { return x.nama; }).filter(Boolean);
+          if (nama.length <= 1) return nama.join("");
+          return nama.slice(0, -1).join(", ") + " dan " + nama[nama.length - 1];
+        }
+
+        function normalisasiItem(item, peringkat) {
+          if (typeof item === "string") item = { tipe: item };
+          item = item || {};
+          var nama = teks(item.tipe || item.name || item.nama);
+          if (!nama) return null;
+          var info = TIPE_BY_NAMA[nama] || {};
+          return {
+            peringkat: item.rank || peringkat,
+            no: item.no || item.statement_no || "",
+            nama: nama,
+            klaster: teks(item.klaster || item.cluster || info.klaster),
+            pernyataan: teks(item.pernyataan || item.statement || item.teks),
+            info: info
+          };
+        }
+        function normalisasiDaftar(daftar) {
+          var hasil = [], terlihat = {};
+          (Array.isArray(daftar) ? daftar : []).forEach(function (item) {
+            var normal = normalisasiItem(item, hasil.length + 1);
+            if (normal && !terlihat[normal.nama]) {
+              terlihat[normal.nama] = true;
+              hasil.push(normal);
+            }
+          });
+          hasil.forEach(function (item, i) { item.peringkat = i + 1; });
+          return hasil;
+        }
+        function dariSkor(skorTipe, nilai) {
+          return TIPE.filter(function (t) {
+            return Number(skorTipe[t.nama]) === nilai;
+          }).map(function (t) { return { tipe: t.nama, klaster: t.klaster }; });
+        }
+
+        function buatModel(row) {
+          var answers = objek(row.answers);
+          var identitas = objek(answers.identitas);
+          var tigaTahap = objek(answers.st30_tiga_tahap);
+          var skorTipe = objek(row.typology_scores);
+
+          var utama = normalisasiDaftar(tigaTahap.tahap2_kekuatan_utama);
+          if (!utama.length) utama = normalisasiDaftar(parseJson(row.top7));
+          if (!utama.length) utama = normalisasiDaftar(dariSkor(skorTipe, 2));
+
+          var lemah = normalisasiDaftar(tigaTahap.tahap3_area_lemah);
+          if (!lemah.length) lemah = normalisasiDaftar(dariSkor(skorTipe, -1));
+
+          var tahap1 = normalisasiDaftar(tigaTahap.tahap1_pilihan);
+          var nama = teks(row.participant_name || identitas.nama_lengkap) || "Peserta ST-30";
+          var email = teks(row.email || identitas.alamat_email);
+          var whatsapp = teks(row.whatsapp || identitas.nomor_handphone);
+          var profesi = identitas.profesi === "Lainnya" && teks(identitas.profesi_lainnya)
+            ? teks(identitas.profesi_lainnya) : teks(identitas.profesi);
+          var selesaiPada = row.completed_at || row.created_at || "";
+
+          var skorKlaster = objek(row.cluster_scores);
+          var adaSkorKlaster = Object.keys(KLASTER).some(function (k) {
+            return skorKlaster[k] !== undefined && skorKlaster[k] !== null;
+          });
+          var sebaran = Object.keys(KLASTER).map(function (k) {
+            return {
+              nama: k,
+              desc: KLASTER[k],
+              nilai: adaSkorKlaster
+                ? Number(skorKlaster[k]) || 0
+                : utama.filter(function (x) { return x.klaster === k; }).length
+            };
+          });
+
+          return {
+            row: row,
+            nama: nama,
+            email: email,
+            whatsapp: whatsapp,
+            paketAsal: teks(row.package) || "ST-30",
+            selesaiPada: selesaiPada,
+            tanggal: formatTanggal(selesaiPada, false),
+            tanggalJam: formatTanggal(selesaiPada, true),
+            identitas: [
+              ["Nama", nama],
+              ["Email", email || "—"],
+              ["Nomor Handphone", whatsapp || "—"],
+              ["Jenis Kelamin", teks(identitas.jenis_kelamin) || "—"],
+              ["Tanggal Lahir", formatTanggalLahir(identitas.tanggal_lahir)],
+              ["Organisasi / Perusahaan", teks(identitas.organisasi_perusahaan) || "—"],
+              ["Profesi", profesi || "—"],
+              ["Provinsi", teks(identitas.provinsi) || "—"],
+              ["Kota / Kabupaten", teks(identitas.kota_kabupaten) || "—"],
+              ["Paket", "ST-30 Pro — Laporan Lengkap"],
+              ["Asesmen yang dikerjakan", teks(row.package) || "ST-30"],
+              ["Tanggal / Jam Pengerjaan", formatTanggal(selesaiPada, true)]
+            ],
+            utama: utama,
+            lemah: lemah,
+            tahap1: tahap1,
+            sebaran: sebaran
+          };
+        }
+
+        function saranAreaLemah(item) {
+          var aktivitas = item.info && item.info.aktivitas
+            ? item.info.aktivitas : "aktivitas terkait tipe ini";
+          return "Untuk aktivitas seperti " + aktivitas
+            + ", pasangkan dirimu dengan rekan yang natural pada wilayah ini, "
+            + "buat daftar periksa atau standar sederhana, dan batasi porsinya "
+            + "agar energimu tetap tersedia untuk kekuatan utamamu.";
+        }
+
+        function rekomendasiPeran(model) {
+          var klasterUrut = model.sebaran.slice().sort(function (a, b) {
+            return b.nilai - a.nilai;
+          }).filter(function (k) { return k.nilai > 0; });
+          var hasil = [];
+          if (klasterUrut.length) {
+            var wilayah = klasterUrut.slice(0, 2).map(function (k) {
+              return "klaster " + k.nama + " (" + k.desc + ")";
+            }).join(" dan ");
+            hasil.push("Wilayah peran yang paling selaras dengan polamu adalah "
+              + wilayah + ". Prioritaskan tugas dan proyek yang banyak berada di wilayah ini.");
+          }
+          if (model.utama.length) {
+            var inti = model.utama.slice(0, 3);
+            var aktivitas = inti.map(function (x) {
+              return x.info && x.info.aktivitas ? x.info.aktivitas : "";
+            }).filter(Boolean).join("; ");
+            hasil.push("Cari peran yang memberi ruang besar untuk "
+              + gabungNama(inti)
+              + (aktivitas ? " — misalnya " + aktivitas + "." : "."));
+          }
+          if (model.utama.length > 3) {
+            hasil.push("Gunakan " + gabungNama(model.utama.slice(3))
+              + " sebagai kekuatan pendukung saat memilih cara berkontribusi, "
+              + "berkolaborasi, dan menyelesaikan pekerjaan.");
+          }
+          hasil.push("Uji arah ini dalam skala kecil selama 2–4 minggu: ambil satu tugas "
+            + "yang memakai kekuatan utamamu, lalu nilai rasa senang, energi, dan hasil "
+            + "yang kamu rasakan sebelum menjadikannya arah yang lebih besar.");
+          if (model.lemah.length) {
+            hasil.push("Untuk tugas yang menuntut " + gabungNama(model.lemah)
+              + ", siapkan pasangan kerja, sistem pendukung, atau pembagian peran sejak awal "
+              + "— bukan dengan memaksakan diri.");
+          }
+          return hasil;
+        }
+
+        function petaRodaSvg(model) {
+          var utama = {}, lemah = {};
+          model.utama.forEach(function (x) { utama[x.nama] = true; });
+          model.lemah.forEach(function (x) { lemah[x.nama] = true; });
+          var urutan = [];
+          Object.keys(KLASTER).forEach(function (k) {
+            TIPE.filter(function (t) { return t.klaster === k; })
+              .forEach(function (t) { urutan.push(t); });
+          });
+          var cx = 320, cy = 302, rLuar = 158, rDalam = 92, rKlaster = 168;
+          function titik(r, sudut) {
+            return [cx + r * Math.cos(sudut), cy + r * Math.sin(sudut)];
+          }
+          function busur(r1, r2, a1, a2) {
+            var p1 = titik(r2, a1), p2 = titik(r2, a2);
+            var p3 = titik(r1, a2), p4 = titik(r1, a1);
+            var besar = (a2 - a1) > Math.PI ? 1 : 0;
+            return "M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1)
+              + " A" + r2 + " " + r2 + " 0 " + besar + " 1 "
+              + p2[0].toFixed(1) + " " + p2[1].toFixed(1)
+              + " L" + p3[0].toFixed(1) + " " + p3[1].toFixed(1)
+              + " A" + r1 + " " + r1 + " 0 " + besar + " 0 "
+              + p4[0].toFixed(1) + " " + p4[1].toFixed(1) + " Z";
+          }
+          var langkah = 2 * Math.PI / urutan.length;
+          var svg = '<svg viewBox="0 0 640 604" role="img" aria-label="Peta roda 30 tipologi kekuatan per klaster; 7 kekuatan utama ditandai merah muda dan 5 area lemah ditandai abu-abu">'
+            + "<title>Peta Roda 30 Tipologi</title>";
+          var idx = 0;
+          Object.keys(KLASTER).forEach(function (k) {
+            var jumlah = TIPE.filter(function (t) { return t.klaster === k; }).length;
+            var a1 = -Math.PI / 2 + idx * langkah + 0.012;
+            var a2 = -Math.PI / 2 + (idx + jumlah) * langkah - 0.012;
+            svg += '<path d="' + busur(rKlaster, rKlaster + 9, a1, a2)
+              + '" fill="' + WARNA_KLASTER[k] + '"><title>Klaster '
+              + esc(k) + "</title></path>";
+            idx += jumlah;
+          });
+          urutan.forEach(function (t, i) {
+            var a1 = -Math.PI / 2 + i * langkah + 0.014;
+            var a2 = -Math.PI / 2 + (i + 1) * langkah - 0.014;
+            var aktif = !!utama[t.nama], areaLemah = !!lemah[t.nama];
+            var keterangan = aktif ? " (kekuatan utama)"
+              : areaLemah ? " (area lemah)" : "";
+            svg += '<path d="' + busur(rDalam, rLuar, a1, a2) + '" fill="'
+              + (aktif ? "#C2437B" : areaLemah ? "#B0A8BE" : "#E9DEF3")
+              + '" stroke="#FFFFFF" stroke-width="1.5">'
+              + "<title>" + esc(t.nama) + " — Klaster " + esc(t.klaster)
+              + keterangan + "</title></path>";
+            var tengah = (a1 + a2) / 2;
+            var lp = titik(rKlaster + 18, tengah);
+            var derajat = tengah * 180 / Math.PI;
+            var balik = derajat > 90 || derajat < -90;
+            var rotasi = balik ? derajat + 180 : derajat;
+            svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1)
+              + '" font-size="12.5" font-weight="' + (aktif ? "800" : "600")
+              + '" fill="' + (aktif ? "#9C2F5F" : "#5E5570") + '" text-anchor="'
+              + (balik ? "end" : "start") + '" dominant-baseline="middle" transform="rotate('
+              + rotasi.toFixed(1) + " " + lp[0].toFixed(1) + " " + lp[1].toFixed(1) + ')">'
+              + esc(t.nama) + "</text>";
+          });
+          svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rDalam - 8)
+            + '" fill="#3A2A7D"></circle>'
+            + '<text x="' + cx + '" y="' + (cy - 12)
+            + '" text-anchor="middle" font-size="30" font-weight="800" fill="#FFF8FC">7</text>'
+            + '<text x="' + cx + '" y="' + (cy + 14)
+            + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="#E6D8F0">Kekuatan</text>'
+            + '<text x="' + cx + '" y="' + (cy + 34)
+            + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="#E6D8F0">Utama</text>'
+            + "</svg>";
+          return svg;
+        }
+
+        function kartuTipeHtml(item, lemah) {
+          var info = item.info || {};
+          return '<article class="st30-tipe tanpa-skor">'
+            + '<span class="st30-rank' + (lemah ? " lemah" : "") + '">'
+            + esc(item.peringkat) + "</span>"
+            + "<div><h4>" + esc(item.nama) + "</h4>"
+            + (item.klaster
+              ? '<p class="klaster">Klaster ' + esc(item.klaster)
+                + (KLASTER[item.klaster] ? " — " + esc(KLASTER[item.klaster]) : "")
+                + "</p>" : "")
+            + (item.pernyataan
+              ? '<p class="st30-pernyataan-terpilih">Pernyataan'
+                + (item.no ? " " + esc(item.no) : "") + ": &ldquo;"
+                + esc(item.pernyataan) + "&rdquo;</p>" : "")
+            + (info.desc ? "<p>" + esc(info.desc) + "</p>" : "")
+            + (info.aktivitas
+              ? '<p><span class="mini-label">'
+                + (lemah ? "Aktivitas terkait:" : "Aktivitas yang menghidupkan:")
+                + "</span> " + esc(info.aktivitas) + ".</p>" : "")
+            + '<p><span class="mini-label">'
+            + (lemah ? "Cara mengelola:" : "Saran pengembangan:")
+            + "</span> " + esc(lemah ? saranAreaLemah(item) : (info.saran || ""))
+            + "</p></div></article>";
+        }
+
+        function definisiHtml(model) {
+          var utama = {}, lemah = {};
+          model.utama.forEach(function (x) { utama[x.nama] = true; });
+          model.lemah.forEach(function (x) { lemah[x.nama] = true; });
+          return Object.keys(KLASTER).map(function (k) {
+            var items = TIPE.filter(function (t) { return t.klaster === k; })
+              .map(function (t) {
+                var badge = utama[t.nama]
+                  ? '<span class="laporan-definisi-badge utama">Utama</span>'
+                  : lemah[t.nama]
+                    ? '<span class="laporan-definisi-badge lemah">Area lemah</span>' : "";
+                return '<article class="pk-glosarium-item"><h6>'
+                  + esc(t.nama) + badge + "</h6><p>" + esc(t.desc) + "</p></article>";
+              }).join("");
+            return '<h5 class="pk-glosarium-klaster">Klaster ' + esc(k)
+              + " — " + esc(KLASTER[k]) + '</h5><div class="pk-glosarium-grid">'
+              + items + "</div>";
+          }).join("");
+        }
+
+        function tombolUnduhHtml() {
+          return '<div class="laporan-actions st30-no-print">'
+            + '<button type="button" class="btn btn-terra btn-unduh-laporan-lengkap">'
+            + "Unduh Laporan Lengkap (PDF)</button>"
+            + '<button type="button" class="btn btn-ghost btn-tutup-laporan-lengkap">'
+            + "Tutup Laporan</button></div>"
+            + '<div class="st30-save-status laporan-pdf-status failed" '
+            + 'role="status" aria-live="polite" hidden></div>';
+        }
+
+        function renderLaporan(model) {
+          var rekomendasi = rekomendasiPeran(model);
+          model.rekomendasi = rekomendasi;
+          var html = "";
+          html += '<div class="laporan-sampul">'
+            + '<span class="akses-badge">ST-30 Pro · Laporan Lengkap</span>'
+            + '<h3 tabindex="-1" id="laporanLengkapTitle">Laporan Lengkap ST-30 Pro</h3>'
+            + '<p class="nama-peserta">' + esc(model.nama) + "</p>"
+            + "<p>Hasil lengkap asesmen ST-30 tiga tahap yang kamu kerjakan pada "
+            + esc(model.tanggalJam) + ". Laporan ini memuat peta 30 tipologi, "
+            + "7 kekuatan utama, 5 area lemah, sebaran klaster, rekomendasi peran, "
+            + "dan definisi ringkas seluruh tipologi.</p></div>";
+          html += tombolUnduhHtml();
+
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">Identitas Peserta</h4>'
+            + '<dl class="st30-identitas-peserta">'
+            + model.identitas.map(function (p) {
+                return "<div><dt>" + esc(p[0]) + "</dt><dd>" + esc(p[1]) + "</dd></div>";
+              }).join("")
+            + "</dl></section>";
+
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">Peta Roda 30 Tipologi</h4>'
+            + '<p class="st30-subnote">Seluruh 30 tipologi kekuatan yang dikelompokkan per klaster. '
+            + "Tujuh kekuatan utamamu ditandai merah muda; lima area lemahmu ditandai abu-abu.</p>"
+            + '<div class="st30-peta-wrap">' + petaRodaSvg(model) + "</div>"
+            + '<ul class="st30-peta-legenda">'
+            + Object.keys(KLASTER).map(function (k) {
+                return '<li><span class="dot" style="background:' + WARNA_KLASTER[k]
+                  + '"></span>' + esc(k) + "</li>";
+              }).join("")
+            + "</ul></section>";
+
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">7 Kekuatan Utama</h4>'
+            + '<p class="st30-subnote">Kekuatan yang kamu tentukan sendiri pada tahap 2. '
+            + "Urutan mengikuti nomor pernyataan, bukan peringkat mutlak.</p>"
+            + '<div class="st30-tipe-list">'
+            + model.utama.map(function (x) { return kartuTipeHtml(x, false); }).join("")
+            + "</div></section>";
+
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">5 Area Lemah</h4>'
+            + '<p class="st30-subnote">Area yang kamu kenali pada tahap 3 sebagai yang paling '
+            + "tidak sesuai. Area lemah bukan tanda ketidakmampuan — kelola dengan dukungan, "
+            + "sistem, dan pembagian peran.</p>"
+            + '<div class="st30-tipe-list">'
+            + model.lemah.map(function (x) { return kartuTipeHtml(x, true); }).join("")
+            + "</div></section>";
+
+          var sebaranUrut = model.sebaran.slice().sort(function (a, b) {
+            return b.nilai - a.nilai;
+          });
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">Sebaran Klaster</h4>'
+            + '<p class="st30-subnote">Jumlah tipe kekuatan utamamu di tiap klaster. '
+            + "Klaster dengan jumlah terbanyak menunjukkan wilayah peran yang paling menonjol.</p>"
+            + '<div class="st30-klaster-list">'
+            + sebaranUrut.map(function (k) {
+                var persen = Math.max(0, Math.min(100, Math.round(k.nilai / 7 * 100)));
+                return '<div class="st30-klaster-row">'
+                  + '<span class="nama-klaster">' + esc(k.nama)
+                  + "<small>" + esc(k.desc) + "</small></span>"
+                  + '<span class="st30-klaster-track"><span class="st30-klaster-fill" '
+                  + 'style="display:block;width:' + persen + '%"></span></span>'
+                  + '<span class="nilai-klaster">' + esc(angkaTeks(k.nilai)) + " tipe</span>"
+                  + "</div>";
+              }).join("")
+            + "</div></section>";
+
+          if (model.tahap1.length) {
+            html += '<section class="laporan-seksi"><h4 class="st30-subhead">Pernyataan Pilihan Tahap 1</h4>'
+              + '<p class="st30-subnote">' + model.tahap1.length
+              + " pernyataan yang paling sesuai, terasa natural, dan sering kamu lakukan.</p>"
+              + '<ol class="pk-nilai-hasil">'
+              + model.tahap1.map(function (x) {
+                  return '<li><span class="pk-urutan-no">' + esc(x.no || x.peringkat)
+                    + "</span><span>" + esc(x.pernyataan)
+                    + " <strong>(" + esc(x.nama) + ")</strong></span></li>";
+                }).join("")
+              + "</ol></section>";
+          }
+
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">Rekomendasi Peran Ringkas</h4>'
+            + '<p class="st30-subnote">Arah peran yang selaras dengan pola 7 kekuatan utamamu. '
+            + "Gunakan sebagai bahan memilih tugas, proyek, atau arah pengembangan.</p>"
+            + '<ul class="st30-baca">'
+            + rekomendasi.map(function (teksRekomendasi) {
+                return "<li>" + esc(teksRekomendasi) + "</li>";
+              }).join("")
+            + "</ul></section>";
+
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">Definisi Ringkas 30 Tipologi</h4>'
+            + '<p class="st30-subnote">Seluruh tipologi peran menurut klasternya, '
+            + "sebagai bahan membaca laporan ini.</p>"
+            + definisiHtml(model) + "</section>";
+
+          html += '<section class="laporan-seksi"><h4 class="st30-subhead">Cara Membaca Laporan Ini</h4>'
+            + '<ul class="st30-baca">'
+            + "<li><strong>Kekuatan utama adalah wilayah naturalmu.</strong> Di situlah peran yang cocok untukmu biasanya berada.</li>"
+            + "<li><strong>Perhatikan polanya, bukan satu tipe saja.</strong> Kombinasi kekuatan dan klaster yang menonjol menggambarkan gaya khasmu berkontribusi.</li>"
+            + "<li><strong>Area lemah untuk dikelola, bukan dilawan.</strong> Gunakan dukungan orang lain, sistem, dan pembagian peran yang jelas.</li>"
+            + "</ul>"
+            + '<div class="st30-disclaimer"><strong>Penting:</strong> laporan ini adalah bahan refleksi pengembangan diri, '
+            + "<strong>bukan diagnosis psikologis, bukan alat seleksi</strong>, dan "
+            + "<strong>bukan hasil resmi Talents Mapping</strong>. Hasil resmi memerlukan asesmen lengkap "
+            + "dan sesi konsultasi profesional bersama Buna.</div>"
+            + "<p>Untuk pendalaman bersama psikolog, TMA Personal (Rp150.000) dan TMA Professional "
+            + "(Rp350.000) tersedia melalui tombol paket di halaman ini dan sudah termasuk sesi "
+            + "konsultasi online bersama Buna.</p></section>";
+
+          html += tombolUnduhHtml();
+          laporanEl.innerHTML = html;
+          laporanEl.hidden = false;
+
+          Array.prototype.forEach.call(
+            laporanEl.querySelectorAll(".btn-unduh-laporan-lengkap"),
+            function (btn) { btn.addEventListener("click", unduhPdf); }
+          );
+          Array.prototype.forEach.call(
+            laporanEl.querySelectorAll(".btn-tutup-laporan-lengkap"),
+            function (btn) { btn.addEventListener("click", tutupLaporan); }
+          );
+        }
+
+        function keTipePdf(item, lemah) {
+          var info = item.info || {};
+          return {
+            rank: item.peringkat,
+            name: item.nama,
+            cluster: item.klaster,
+            clusterDesc: KLASTER[item.klaster] || "",
+            score: null,
+            desc: (item.pernyataan ? "“" + item.pernyataan + "” " : "") + (info.desc || ""),
+            aktivitas: info.aktivitas || "",
+            labelAktivitas: lemah ? "Aktivitas terkait" : "Aktivitas yang menghidupkan",
+            labelSaran: lemah ? "Cara mengelola" : "Saran pengembangan",
+            saran: lemah ? saranAreaLemah(item) : (info.saran || "")
+          };
+        }
+
+        function setPdfStatus(pesan) {
+          Array.prototype.forEach.call(
+            laporanEl.querySelectorAll(".laporan-pdf-status"),
+            function (el) {
+              if (!pesan) { el.hidden = true; el.innerHTML = ""; return; }
+              el.hidden = false;
+              el.innerHTML = "<p><strong>Laporan PDF belum bisa dibuat.</strong> "
+                + esc(pesan) + "</p>";
+            }
+          );
+        }
+
+        function unduhPdf() {
+          if (!modelAktif || !window.TMA_PDF) {
+            setPdfStatus("Data laporan belum siap. Muat ulang halaman, lalu masukkan kode laporanmu lagi.");
+            return;
+          }
+          var model = modelAktif;
+          var buttons = laporanEl.querySelectorAll(".btn-unduh-laporan-lengkap");
+          Array.prototype.forEach.call(buttons, function (btn) {
+            btn.disabled = true;
+            btn.textContent = "Menyiapkan PDF…";
+          });
+          setPdfStatus("");
+          var kontak = model.identitas.filter(function (p) {
+            return ["Email", "Nomor Handphone", "Jenis Kelamin", "Tanggal Lahir",
+              "Organisasi / Perusahaan", "Profesi", "Provinsi", "Kota / Kabupaten"]
+              .indexOf(p[0]) !== -1 && p[1] && p[1] !== "—";
+          });
+          var data = {
+            judul: "Laporan Lengkap ST-30 Pro",
+            paket: "ST-30 Pro",
+            nama: model.nama,
+            tanggal: model.tanggal,
+            kontak: kontak,
+            intro: "Laporan lengkap hasil asesmen ST-30 tiga tahap: peta 30 tipologi, "
+              + "7 kekuatan utama dan 5 area lemah yang kamu tentukan sendiri, sebaran klaster, "
+              + "rekomendasi peran ringkas, dan definisi ringkas seluruh tipologi.",
+            pratinjauPeserta: false,
+            tanpaSkor: true,
+            maksSkor: null,
+            petaRoda: {
+              utama: model.utama.map(function (x) { return x.nama; }),
+              lemah: model.lemah.map(function (x) { return x.nama; })
+            },
+            top7: model.utama.map(function (x) { return keTipePdf(x, false); }),
+            areaLemah: model.lemah.map(function (x) { return keTipePdf(x, true); }),
+            klasterSebaran: model.sebaran,
+            pilihanTahap1: model.tahap1.map(function (x) {
+              return (x.no ? x.no + ". " : "") + x.pernyataan + " (" + x.nama + ")";
+            }),
+            rekomendasiPeran: model.rekomendasi || rekomendasiPeran(model),
+            caraBaca: [
+              "Kekuatan utama adalah wilayah naturalmu: aktivitas yang terasa sesuai dan sering kamu lakukan. Di situlah peran yang cocok untukmu biasanya berada.",
+              "Perhatikan polanya, bukan satu tipe saja: kombinasi 7 kekuatan utama dan klaster yang paling menonjol menggambarkan gaya khasmu berkontribusi.",
+              "Area lemah untuk dikelola, bukan dilawan: bukan tanda ketidakmampuan; gunakan dukungan orang lain, sistem, dan pembagian peran yang jelas.",
+              "Urutan di dalam tiap kelompok mengikuti nomor pernyataan, bukan peringkat mutlak."
+            ],
+            glosarium: true,
+            glosariumRingkas: true,
+            langkahBerikutnya: "Untuk pendalaman bersama psikolog, TMA Personal (Rp150.000) "
+              + "dan TMA Professional (Rp350.000) sudah termasuk asesmen lengkap dan sesi "
+              + "konsultasi online bersama Buna. Hubungi admin via WhatsApp 0878 5020 5276 "
+              + "untuk melanjutkan."
+          };
+          window.TMA_PDF.unduh(
+            data,
+            window.TMA_PDF.namaBerkas("Laporan-Lengkap", model.nama, "ST-30 Pro")
+          ).then(function () {
+            Array.prototype.forEach.call(buttons, function (btn) {
+              btn.disabled = false;
+              btn.textContent = "Unduh Laporan Lengkap (PDF)";
+            });
+          }).catch(function () {
+            Array.prototype.forEach.call(buttons, function (btn) {
+              btn.disabled = false;
+              btn.textContent = "Unduh Laporan Lengkap (PDF)";
+            });
+            setPdfStatus("Pustaka PDF gagal dimuat, mungkin koneksi internetmu terputus. "
+              + "Periksa koneksimu, lalu klik tombol unduh lagi.");
+          });
+        }
+
+        function tutupLaporan() {
+          modelAktif = null;
+          laporanEl.innerHTML = "";
+          laporanEl.hidden = true;
+          setStatus("", "");
+          input.value = "";
+          form.scrollIntoView({ behavior: "smooth", block: "center" });
+          input.focus();
+        }
+
+        function setKodeError(pesan) {
+          if (pesan) {
+            errEl.textContent = pesan;
+            field.classList.add("invalid");
+            input.setAttribute("aria-invalid", "true");
+          } else {
+            field.classList.remove("invalid");
+            input.setAttribute("aria-invalid", "false");
+          }
+        }
+        function setStatus(jenis, pesan) {
+          if (!pesan) {
+            statusEl.hidden = true;
+            statusEl.textContent = "";
+            return;
+          }
+          statusEl.className = "laporan-kode-status " + jenis;
+          statusEl.textContent = pesan;
+          statusEl.hidden = false;
+        }
+        function bersihkanLaporan() {
+          modelAktif = null;
+          laporanEl.innerHTML = "";
+          laporanEl.hidden = true;
+        }
+
+        input.addEventListener("input", function () {
+          setKodeError("");
+          if (!sedangMemeriksa) setStatus("", "");
+        });
+
+        form.addEventListener("submit", function (e) {
+          e.preventDefault();
+          if (sedangMemeriksa) return;
+          var kode = input.value.trim().toUpperCase();
+          bersihkanLaporan();
+          if (!kode) {
+            setStatus("", "");
+            setKodeError("Kode laporan wajib diisi. Masukkan kode yang kamu terima dari admin setelah pembayaran.");
+            input.focus();
+            return;
+          }
+          if (typeof window.fetch !== "function") {
+            setKodeError("");
+            setStatus("error", "Peramban ini tidak mendukung pemeriksaan kode laporan. Coba peramban lain.");
+            return;
+          }
+
+          sedangMemeriksa = true;
+          setKodeError("");
+          setStatus("info", "Memeriksa kode laporanmu…");
+          btnBuka.disabled = true;
+          btnBuka.textContent = "Memeriksa Kode…";
+
+          var controller = typeof AbortController === "function"
+            ? new AbortController() : null;
+          var timer = controller ? setTimeout(function () {
+            controller.abort();
+          }, 20000) : null;
+
+          window.fetch(REPORT_ENDPOINT, {
+            method: "POST",
+            headers: {
+              "apikey": SUPABASE_KEY,
+              "Authorization": "Bearer " + SUPABASE_KEY,
+              "Content-Type": "application/json"
+            },
+            body: JSON.stringify({
+              action: "verify_report_code",
+              report_code: kode
+            }),
+            signal: controller ? controller.signal : undefined
+          }).then(function (res) {
+            return res.text().then(function (teksRespons) {
+              var data = null;
+              try { data = teksRespons ? JSON.parse(teksRespons) : null; }
+              catch (err) { data = null; }
+              if (res.status === 404 || (data && data.error === "invalid_report_code")) {
+                throw new Error("Kode laporan tidak ditemukan. Periksa kembali ejaan kodemu — "
+                  + "pastikan kode yang dimasukkan adalah kode laporan dari admin, bukan kode akses asesmen. "
+                  + "Jika masih bermasalah, hubungi admin via WhatsApp.");
+              }
+              if (!res.ok) {
+                throw new Error("Server belum bisa memeriksa kode laporan (status "
+                  + res.status + "). Coba lagi beberapa saat lagi, atau hubungi admin via WhatsApp.");
+              }
+              if (!data || data.ok !== true || !data.row) {
+                throw new Error("Data laporan belum bisa dimuat dari server. "
+                  + "Coba lagi beberapa saat lagi, atau hubungi admin via WhatsApp.");
+              }
+              return data.row;
+            });
+          }).then(function (row) {
+            var model = buatModel(row);
+            if (!model.utama.length) {
+              throw new Error("Data hasil ST-30 untuk kode ini belum lengkap. "
+                + "Hubungi admin via WhatsApp agar laporanmu diperiksa.");
+            }
+            modelAktif = model;
+            renderLaporan(model);
+            setStatus("ok", "Kode laporan valid. Laporan lengkapmu sudah terbuka di bawah ini.");
+            laporanEl.scrollIntoView({ behavior: "smooth", block: "start" });
+            var judul = document.getElementById("laporanLengkapTitle");
+            if (judul) judul.focus({ preventScroll: true });
+          }).catch(function (err) {
+            bersihkanLaporan();
+            var pesan = err && err.name === "AbortError"
+              ? "Pemeriksaan kode terlalu lama dan dihentikan. Periksa koneksi internetmu, lalu coba lagi."
+              : err && err.message && !/failed to fetch|network|load failed/i.test(err.message)
+                ? err.message
+                : "Gagal terhubung ke server. Periksa koneksi internetmu, lalu coba lagi.";
+            if (/^Kode laporan tidak ditemukan/.test(pesan)) {
+              setStatus("", "");
+              setKodeError(pesan);
+              input.focus();
+              input.select();
+            } else {
+              setStatus("error", pesan);
+            }
+          }).then(function () {
+            if (timer) clearTimeout(timer);
+            sedangMemeriksa = false;
+            btnBuka.disabled = false;
+            btnBuka.textContent = "Buka Laporan Lengkap";
+          });
+        });
       })();
     </script>
   </body>
