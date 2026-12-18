@@ -99,11 +99,21 @@ main{padding:18px 0 calc(108px + var(--bottom-pad))}
 .pcard .meta{color:var(--muted);font-size:.86rem;margin-top:3px;overflow-wrap:anywhere}
 .chip{display:inline-flex;align-items:center;gap:5px;border-radius:999px;padding:4px 11px;font-size:.78rem;font-weight:800;white-space:nowrap;flex:none}
 .chip-pkg{background:var(--soft);color:var(--navy)}
-.chip-new{background:#EDE7FA;color:var(--navy)}
-.chip-wait{background:var(--warn-bg);color:var(--warn)}
-.chip-paid{background:var(--ok-bg);color:var(--ok)}
-.chip-done{background:#E7EFEA;color:#3C5A48}
-.chip-consult{background:#F9E6EF;color:var(--pink-deep)}
+.chip-new{background:#E9E7EE;color:#514A63}
+.chip-wait{background:#FCE9B8;color:#7A4A00}
+.chip-paid{background:#CDEBD6;color:#14632F}
+.chip-released{background:#D6E4FB;color:#1D4E9E}
+.chip-done{background:#BFE0CC;color:#0E4D2A}
+.chip-consult{background:#E8D9F8;color:#5B21B6}
+.chip .dot2{width:8px;height:8px;border-radius:50%;background:currentColor;flex:none}
+.pcard .chip{font-size:.82rem;padding:6px 12px}
+.status-summary{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.code-box{background:var(--navy-deep);color:#fff;border-radius:16px;padding:18px;text-align:center;margin-top:14px}
+.code-box .code-val{font-size:1.55rem;font-weight:800;letter-spacing:.06em;overflow-wrap:anywhere;margin:6px 0 14px}
+.code-actions{display:grid;gap:10px}
+@media(min-width:560px){.code-actions{grid-template-columns:1fr 1fr}}
+.save-info{font-size:.88rem;font-weight:700;margin-top:8px}
+.save-info.saving{color:var(--warn)} .save-info.saved{color:var(--ok)} .save-info.error{color:var(--bad)}
 .top7{margin-top:10px;display:flex;flex-wrap:wrap;gap:6px}
 .top7 span{background:var(--soft2);border:1px solid var(--line);color:var(--navy);border-radius:999px;padding:3px 10px;font-size:.8rem;font-weight:700}
 .session-note{margin-top:8px;font-size:.8rem;color:var(--warn);font-weight:700}
@@ -216,6 +226,7 @@ nav.tabbar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#fff;bor
         <div class="stat accent"><div class="num" id="statWait">–</div><div class="lbl">Menunggu pembayaran</div></div>
         <div class="stat"><div class="num" id="statPaid">–</div><div class="lbl">Sudah bayar / laporan dilepas</div></div>
       </div>
+      <div class="status-summary" id="statusSummary" aria-label="Jumlah peserta per status"></div>
       <div id="dashActions" class="actions" style="margin-bottom:6px">
         <button class="btn btn-outline" id="notifBtn" type="button">Aktifkan Notifikasi</button>
         <button class="btn btn-soft hidden" id="installBtn" type="button">Pasang Aplikasi</button>
@@ -297,20 +308,30 @@ var state = {
   sessionStatus: {},       // id -> status penanda sesi (belum tersimpan di server)
   detailId: null,
   pollTimer: null,
-  statusSavingSupported: null // null=belum tahu, true/false setelah dicoba
+  statusSavingSupported: null, // null=belum tahu, true/false setelah dicoba
+  reportCodes: {},   // id -> kode laporan hasil generate sesi ini
+  statusMsg: null    // {id, text, kind} indikator menyimpan/tersimpan/gagal
 };
 
 var STATUS_LABELS = {
-  "": "Baru / belum diproses",
-  baru: "Baru / belum diproses",
-  terdaftar: "Terdaftar",
-  selesai_tes: "Selesai tes",
-  menunggu_pembayaran: "Menunggu pembayaran",
-  sudah_bayar: "Sudah bayar",
-  laporan_dilepas: "Laporan dilepas",
+  "": "Baru — Belum Bayar",
+  baru: "Baru — Belum Bayar",
+  belum_bayar: "Baru — Belum Bayar",
+  terdaftar: "Baru — Belum Bayar",
+  selesai_tes: "Baru — Belum Bayar",
+  menunggu_pembayaran: "Menunggu Pembayaran — Dalam Verifikasi",
+  dalam_verifikasi: "Menunggu Pembayaran — Dalam Verifikasi",
+  sudah_bayar: "Sudah Bayar",
+  laporan_dilepas: "Laporan Dilepas",
   konsultasi: "Konsultasi",
   selesai: "Selesai"
 };
+var CANONICAL_STATUSES = ["", "menunggu_pembayaran", "sudah_bayar", "laporan_dilepas", "konsultasi", "selesai"];
+function canonicalStatus(s){
+  if (!s || s === "baru" || s === "belum_bayar" || s === "terdaftar" || s === "selesai_tes") return "";
+  if (s === "dalam_verifikasi") return "menunggu_pembayaran";
+  return s;
+}
 var STATUS_ACTIONS = [
   { status: "menunggu_pembayaran", label: "Menunggu Pembayaran" },
   { status: "sudah_bayar", label: "Verifikasi Pembayaran" },
@@ -331,11 +352,16 @@ function statusLabel(s){
   return String(s).replace(/_/g, " ").replace(/\b\w/g, function(c){ return c.toUpperCase(); });
 }
 function statusChipClass(s){
+  s = canonicalStatus(s);
   if (s === "menunggu_pembayaran") return "chip-wait";
-  if (s === "sudah_bayar" || s === "laporan_dilepas") return "chip-paid";
+  if (s === "sudah_bayar") return "chip-paid";
+  if (s === "laporan_dilepas") return "chip-released";
   if (s === "konsultasi") return "chip-consult";
   if (s === "selesai") return "chip-done";
   return "chip-new";
+}
+function statusBadge(s){
+  return '<span class="chip ' + statusChipClass(s) + '"><span class="dot2"></span>' + esc(statusLabel(s)) + "</span>";
 }
 function packageLabel(p){
   if (!p) return "Paket tidak tercatat";
@@ -369,7 +395,7 @@ function nameOf(row){
   return row.participant_name || (row.answers && row.answers.identitas && row.answers.identitas.nama_lengkap) || "Tanpa nama";
 }
 function effectiveStatus(row){
-  return state.sessionStatus[row.id] || row.status || "";
+  return canonicalStatus(state.sessionStatus[row.id] || row.status || "");
 }
 /* top7 / daftar tipologi bisa berupa array string, array objek, atau objek */
 function typologyNames(v){
@@ -461,10 +487,10 @@ function participantCard(row){
   var when = row.completed_at || row.created_at;
   var place = [row.city].filter(Boolean).join(", ");
   var sessionNote = state.sessionStatus[row.id]
-    ? '<p class="session-note">Status di atas adalah penanda sesi ini — belum tersimpan di server.</p>' : "";
+    ? '<p class="session-note">Status penanda sesi — belum tersimpan di server.</p>' : "";
   return '<button class="pcard" type="button" data-id="' + esc(row.id) + '">' +
     '<span class="row1"><span class="name">' + esc(nameOf(row)) + "</span>" +
-    '<span class="chip ' + statusChipClass(st) + '">' + esc(statusLabel(st)) + "</span></span>" +
+    statusBadge(st) + "</span>" +
     '<span class="meta" style="display:block">' +
       '<span class="chip chip-pkg">' + esc(packageLabel(row.package)) + "</span> " +
       esc(fmtTime(when)) + (when ? " (" + esc(fmtRel(when)) + ")" : "") +
@@ -496,6 +522,10 @@ function renderDashboard(){
   $("statToday").textContent = state.loaded ? todayCount : "–";
   $("statWait").textContent = state.loaded ? wait : "–";
   $("statPaid").textContent = state.loaded ? paid : "–";
+  $("statusSummary").innerHTML = state.loaded ? CANONICAL_STATUSES.map(function(s){
+    var n = rows.filter(function(r){ return effectiveStatus(r) === s; }).length;
+    return '<span class="chip ' + statusChipClass(s) + '"><span class="dot2"></span>' + esc(statusLabel(s)) + ": " + n + "</span>";
+  }).join("") : "";
 
   var recent = $("recentList");
   if (!state.loaded) {
@@ -509,7 +539,7 @@ function renderDashboard(){
   }
 }
 function fillFilters(){
-  var pkgs = [], stats = [];
+  var pkgs = [], stats = CANONICAL_STATUSES.slice();
   state.rows.forEach(function(r){
     if (r.package && pkgs.indexOf(r.package) < 0) pkgs.push(r.package);
     var s = effectiveStatus(r);
@@ -741,11 +771,37 @@ function renderDetail(row, isFallback){
       '” adalah penanda sesi ini saja dan belum tersimpan di server. Penyimpanan status menunggu pembaruan server.</div>'
     : "";
 
+  var existingCode = state.reportCodes[row.id] || row.report_code || "";
+  var codeWaMsg = existingCode
+    ? "Assalamu'alaikum, " + nameOf(row) + ". Pembayaran ST-30 Pro Anda sudah terverifikasi. " +
+      "Kode laporan lengkap Anda: " + existingCode + ". " +
+      "Silakan buka halaman TMA bersama Buna, masuk menu ST-30 Pro, masukkan kode tersebut untuk mengunduh laporan lengkap Anda. Terima kasih."
+    : "";
+  var codeHtml =
+    '<div class="card" style="margin-bottom:14px;border:2px solid var(--pink)">' +
+    '<h3 style="margin-bottom:6px">Kode Laporan Lengkap ST-30 Pro</h3>' +
+    '<p class="small muted" style="margin-bottom:12px">Setelah peserta membayar Rp50.000, klik tombol ini untuk membuat kode. Peserta memasukkan kode itu di menu ST-30 Pro halaman peserta untuk mengunduh laporan lengkapnya.</p>' +
+    '<button class="btn btn-pink" type="button" id="genCodeBtn">' +
+      (existingCode ? "Generate Ulang Kode Laporan Lengkap" : "Generate Kode Laporan Lengkap") + "</button>" +
+    '<div id="genCodeResult">' +
+    (existingCode
+      ? '<div class="code-box"><div class="small" style="color:#CFC4EC">Kode laporan peserta ini</div>' +
+        '<div class="code-val">' + esc(existingCode) + "</div>" +
+        '<div class="code-actions">' +
+        '<button class="btn btn-soft" type="button" id="copyCodeBtn">Salin Kode</button>' +
+        (wa ? '<a class="btn btn-wa" target="_blank" rel="noopener" href="https://wa.me/' + wa + "?text=" + encodeURIComponent(codeWaMsg) + '">Kirim via WhatsApp</a>'
+            : '<button class="btn btn-wa" type="button" disabled>WhatsApp tidak tercatat</button>') +
+        "</div></div>"
+      : "") +
+    "</div></div>";
+
   $("detailBody").innerHTML =
     "<h2>" + esc(nameOf(row)) + "</h2>" +
-    '<p class="sub"><span class="chip ' + statusChipClass(st) + '">' + esc(statusLabel(st)) + "</span> " +
+    '<p class="sub">' + statusBadge(st) + " " +
       '<span class="chip chip-pkg">' + esc(packageLabel(row.package)) + "</span>" +
       (isFallback ? ' <span class="muted small">(data ringkas)</span>' : "") + "</p>" +
+    (state.statusMsg && String(state.statusMsg.id) === String(row.id)
+      ? '<p class="save-info ' + esc(state.statusMsg.kind) + '">' + esc(state.statusMsg.text) + "</p>" : "") +
     '<div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:12px">Identitas peserta</h3>' +
       '<dl class="kv">' + identity + "</dl>" + sessionNote + "</div>" +
     '<div class="card" style="margin-bottom:14px"><h3 style="margin-bottom:12px">7 kekuatan utama</h3>' +
@@ -761,6 +817,7 @@ function renderDetail(row, isFallback){
         '<div class="top7" style="margin-top:0">' + tahap1.map(function(t){ return "<span>" + esc(t) + "</span>"; }).join("") + "</div></div>"
       : "") +
     extraHtml +
+    codeHtml +
     '<div class="section-head"><h3>Tindakan admin</h3></div>' +
     '<div class="actions" style="margin-bottom:14px">' + waBtn +
       '<button class="btn btn-outline" type="button" id="detailCsvBtn">Unduh CSV Daftar Peserta</button></div>' +
@@ -773,45 +830,113 @@ function renderDetail(row, isFallback){
     "</div>";
 
   $("detailCsvBtn").addEventListener("click", downloadCsv);
+  var genBtn = $("genCodeBtn");
+  if (genBtn) genBtn.addEventListener("click", function(){ generateCode(row, genBtn); });
+  var copyBtn = $("copyCodeBtn");
+  if (copyBtn) copyBtn.addEventListener("click", function(){
+    var code = state.reportCodes[row.id] || row.report_code || "";
+    function done(){ toast("Kode disalin", code); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(code).then(done).catch(function(){ fallbackCopy(code); done(); });
+    } else { fallbackCopy(code); done(); }
+  });
   $("statusActions").querySelectorAll("[data-status]").forEach(function(btn){
     btn.addEventListener("click", function(){ updateStatus(row, btn.getAttribute("data-status"), btn); });
   });
 }
-function updateStatus(row, status, btn){
+function fallbackCopy(text){
+  var ta = document.createElement("textarea");
+  ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+  document.body.appendChild(ta); ta.select();
+  try { document.execCommand("copy"); } catch(e){}
+  ta.remove();
+}
+function applyStatusLocal(row, status){
+  row.status = status;
+  delete state.sessionStatus[row.id];
+  state.knownStatus[row.id] = status;
+  var inList = state.rows.filter(function(r){ return String(r.id) === String(row.id); })[0];
+  if (inList) inList.status = status;
+}
+function generateCode(row, btn){
   btn.disabled = true;
-  api({ code: state.code, action: "update_status", id: row.id, status: status }).then(function(res){
+  btn.innerHTML = '<span class="spinner"></span> Membuat kode…';
+  api({ code: state.code, action: "generate_code", id: row.id }).then(function(res){
+    if (res.status === 401) { logout("Kode admin tidak lagi diterima server. Silakan masuk lagi."); return; }
+    var err = res.data && res.data.error;
+    var reportCode = res.data && (res.data.report_code || res.data.code);
+    if (res.ok && !err && reportCode) {
+      state.reportCodes[row.id] = reportCode;
+      row.report_code = reportCode;
+      applyStatusLocal(row, (res.data && res.data.status) || "laporan_dilepas");
+      state.statusMsg = { id: row.id, kind: "saved", text: "Kode dibuat — status sekarang: Laporan Dilepas (tersimpan)." };
+      renderAll();
+      renderDetail(row);
+      toast("Kode laporan dibuat", reportCode + " — kirim ke peserta via WhatsApp atau salin kodenya.");
+      loadRows(true);
+      return;
+    }
     btn.disabled = false;
+    btn.textContent = "Generate Kode Laporan Lengkap";
+    if (err === "unknown_action" || res.status === 400 || res.status === 404) {
+      toast("Server belum diperbarui",
+        "Fitur generate kode belum aktif di server (server menjawab: " + (err || res.status) +
+        "). Kode belum dibuat dan status tidak berubah. Server perlu diperbarui dulu.");
+    } else {
+      toast("Gagal membuat kode", "Server tidak mengembalikan kode. Coba lagi sebentar; status peserta tidak berubah.");
+    }
+  }).catch(function(){
+    btn.disabled = false;
+    btn.textContent = "Generate Kode Laporan Lengkap";
+    toast("Gagal membuat kode", navigator.onLine
+      ? "Server tidak terjangkau. Kode belum dibuat, coba lagi."
+      : "Kamu sedang offline. Kode belum dibuat.");
+  });
+}
+function updateStatus(row, status, btn){
+  var prevStatus = row.status || "";
+  var prevSession = state.sessionStatus[row.id];
+  /* optimistis: tampilan langsung berubah tanpa refresh */
+  applyStatusLocal(row, status);
+  state.statusMsg = { id: row.id, kind: "saving", text: "Status: " + statusLabel(status) + " — menyimpan…" };
+  renderAll();
+  renderDetail(row);
+  api({ code: state.code, action: "update_status", id: row.id, status: status }).then(function(res){
     if (res.status === 401) { logout("Kode admin tidak lagi diterima server. Silakan masuk lagi."); return; }
     var err = res.data && res.data.error;
     if (res.ok && !err) {
       state.statusSavingSupported = true;
-      delete state.sessionStatus[row.id];
-      row.status = status;
-      state.knownStatus[row.id] = status;
-      var inList = state.rows.filter(function(r){ return String(r.id) === String(row.id); })[0];
-      if (inList) inList.status = status;
+      state.statusMsg = { id: row.id, kind: "saved", text: "Status: " + statusLabel(status) + " — tersimpan ✓" };
       renderAll();
       renderDetail(row);
       toast("Status tersimpan", nameOf(row) + " sekarang: " + statusLabel(status) + ".");
+      loadRows(true); /* sinkronisasi latar belakang */
       return;
     }
+    /* gagal: kembalikan tampilan */
+    applyStatusLocal(row, prevStatus);
+    if (prevSession) state.sessionStatus[row.id] = prevSession;
+    state.statusMsg = { id: row.id, kind: "error",
+      text: "Gagal menyimpan status — tampilan dikembalikan ke: " + statusLabel(prevStatus) + "." };
+    renderAll();
+    renderDetail(row);
     if (err === "unknown_action" || res.status === 400 || res.status === 404) {
-      /* server belum mendukung penyimpanan status — jujur, jangan pura-pura tersimpan */
       state.statusSavingSupported = false;
-      state.sessionStatus[row.id] = status;
-      renderAll();
-      renderDetail(row);
-      toast("Belum tersimpan di server",
-        "Penyimpanan status menunggu pembaruan server. Status “" + statusLabel(status) +
-        "” hanya menjadi penanda selama sesi ini dan hilang saat aplikasi ditutup.");
-      return;
+      toast("Server belum diperbarui",
+        "Penyimpanan status belum aktif di server, jadi status tidak berubah. Server perlu diperbarui dulu.");
+    } else {
+      toast("Gagal mengubah status", "Server menolak perubahan. Status dikembalikan seperti semula, coba lagi sebentar.");
     }
-    toast("Gagal mengubah status", "Server menjawab tidak seperti yang diharapkan. Coba lagi sebentar.");
   }).catch(function(){
-    btn.disabled = false;
+    applyStatusLocal(row, prevStatus);
+    if (prevSession) state.sessionStatus[row.id] = prevSession;
+    state.statusMsg = { id: row.id, kind: "error",
+      text: "Gagal menyimpan status — tampilan dikembalikan ke: " + statusLabel(prevStatus) + "." };
+    renderAll();
+    renderDetail(row);
     toast("Gagal mengubah status", navigator.onLine
-      ? "Server tidak terjangkau. Status tidak berubah."
-      : "Kamu sedang offline. Status tidak berubah.");
+      ? "Server tidak terjangkau. Status dikembalikan seperti semula."
+      : "Kamu sedang offline. Status dikembalikan seperti semula.");
   });
 }
 
@@ -886,6 +1011,7 @@ function logout(message){
   sessionStorage.removeItem("tma_admin_code");
   state.rows = []; state.loaded = false; state.knownIds = null; state.knownStatus = {};
   state.notifications = []; state.unread = 0; state.sessionStatus = {};
+  state.reportCodes = {}; state.statusMsg = null;
   updateBadges();
   $("codeInput").value = "";
   showLogin(message || "");
