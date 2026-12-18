@@ -347,6 +347,121 @@
       }
       .btn-ghost:hover { background: var(--cream-deep); }
       .st30-resume-note { color: var(--ink-soft); font-size: 15px; margin: 14px 0 0; }
+      .st30-phone { display: flex; align-items: stretch; }
+      .st30-phone .prefix {
+        display: inline-flex; align-items: center; padding: 0 14px;
+        background: var(--cream-deep); color: var(--green); font-weight: 800;
+        border: 2px solid #C4B5D6; border-right: none; border-radius: 12px 0 0 12px;
+      }
+      .st30-phone input { border-radius: 0 12px 12px 0 !important; }
+      .st30-steps { display: flex; gap: 10px; margin-bottom: 26px; }
+      .st30-step {
+        flex: 1; display: flex; align-items: center; gap: 10px;
+        border: 2px solid #C4B5D6; border-radius: 14px; padding: 10px 14px;
+        color: var(--ink-soft); font-weight: 700; font-size: 14.5px; line-height: 1.3;
+        background: #FFFBFE;
+      }
+      .st30-step .no {
+        flex: none; width: 30px; height: 30px; border-radius: 50%;
+        background: var(--cream-deep); color: var(--green);
+        display: flex; align-items: center; justify-content: center; font-weight: 800;
+      }
+      .st30-step.aktif { border-color: var(--terra); color: var(--green); background: var(--terra-tint); }
+      .st30-step.aktif .no { background: var(--terra); color: #FFF8FC; }
+      .st30-step.selesai { border-color: var(--green); color: var(--green); }
+      .st30-step.selesai .no { background: var(--green); color: #FFF8FC; }
+      .st30-stage-title { font-size: clamp(22px, 3.8vw, 30px); font-weight: 800; margin-bottom: 8px; }
+      .st30-stage-title:focus { outline: none; }
+      .st30-counter {
+        display: inline-block; background: var(--green); color: #FFF8FC;
+        font-weight: 800; font-size: 15px; border-radius: 999px;
+        padding: 7px 18px; margin-bottom: 20px;
+      }
+      .st30-counter.belum { background: var(--cream-deep); color: var(--green); }
+      .st30-stmt-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 28px; }
+      .st30-stmt {
+        display: flex; gap: 12px; align-items: flex-start; cursor: pointer;
+        border: 2px solid #C4B5D6; border-radius: 14px; padding: 16px 18px;
+        background: #FFFBFE; font-size: 16px; line-height: 1.55;
+        transition: background .15s ease, border-color .15s ease, opacity .15s ease;
+      }
+      .st30-stmt:hover { border-color: var(--green); }
+      .st30-stmt input[type="checkbox"] {
+        width: 24px; height: 24px; flex: none; margin: 2px 0 0;
+        accent-color: var(--green); cursor: pointer;
+      }
+      .st30-stmt .no {
+        flex: none; width: 30px; height: 30px; border-radius: 50%;
+        background: var(--cream-deep); color: var(--green);
+        display: flex; align-items: center; justify-content: center;
+        font-weight: 800; font-size: 14px; margin-top: 1px;
+      }
+      .st30-stmt.selected { border-color: var(--green); background: var(--cream-deep); }
+      .st30-stmt.selected .no { background: var(--green); color: #FFF8FC; }
+      .st30-stmt-grid.penuh .st30-stmt:not(.selected) { opacity: .5; }
+      .st30-tipe.tanpa-skor { grid-template-columns: 52px 1fr; }
+      .st30-rank.lemah { background: var(--ink-soft); }
+      .st30-pernyataan-terpilih { font-style: italic; color: var(--ink-soft); }
+      .st30-identitas-peserta {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px 22px;
+        border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 20px 24px; margin-bottom: 22px; background: #FFFBFE;
+      }
+      .st30-identitas-peserta dt {
+        font-size: 12.5px; font-weight: 800; letter-spacing: .1em;
+        text-transform: uppercase; color: var(--ink-soft);
+      }
+      .st30-identitas-peserta dd { margin: 3px 0 0; font-weight: 700; overflow-wrap: anywhere; }
+      .st30-peta-wrap { text-align: center; margin-bottom: 14px; }
+      .st30-peta-wrap svg { width: 100%; max-width: 640px; height: auto; }
+      .st30-peta-legenda {
+        display: flex; flex-wrap: wrap; gap: 8px 16px; justify-content: center;
+        margin: 0 0 34px; padding: 0; list-style: none; font-size: 14px; font-weight: 700;
+      }
+      .st30-peta-legenda .dot {
+        display: inline-block; width: 12px; height: 12px; border-radius: 50%;
+        margin-right: 6px; vertical-align: -1px;
+      }
+      .st30-kotak-kekuatan {
+        border: 2px solid var(--line); border-radius: var(--radius);
+        padding: 8px 26px; margin-bottom: 34px;
+      }
+      .st30-kotak-baris {
+        display: flex; gap: 16px; align-items: flex-start; padding: 16px 0;
+      }
+      .st30-kotak-baris + .st30-kotak-baris { border-top: 1px solid #E2D6EC; }
+      .st30-kotak-baris h4 { margin: 0; font-size: 18px; font-weight: 800; color: var(--green); }
+      .st30-kotak-baris h4 .klaster { color: var(--terra-dark); font-size: 13.5px; font-weight: 700; }
+      .st30-kotak-baris p { margin: 3px 0 0; font-size: 15.5px; }
+      .st30-upsell {
+        background: var(--green); color: #F3EAF8; border-radius: var(--radius);
+        padding: 28px 30px 30px; margin-bottom: 26px;
+      }
+      .st30-upsell h4 { color: #FFF8FC; font-size: clamp(21px, 3.4vw, 27px); font-weight: 800; margin: 0 0 8px; }
+      .st30-upsell .harga { color: #F9CDE2; font-weight: 800; }
+      .st30-upsell p { margin: 0 0 14px; font-size: 15.5px; color: #E6D8F0; }
+      .st30-upsell ul { margin: 0 0 20px; padding-left: 22px; display: grid; gap: 6px; font-size: 15.5px; }
+      @media (max-width: 820px) {
+        .st30-identitas-peserta { grid-template-columns: 1fr; }
+        .st30-kotak-kekuatan { padding: 4px 18px; }
+        .st30-upsell { padding: 24px 20px 26px; }
+      }
+      dialog.st30-guide {
+        border: 2px solid var(--line); border-radius: 20px; padding: 30px 32px 32px;
+        max-width: min(560px, calc(100vw - 36px)); color: var(--ink);
+        font-family: inherit; background: var(--card);
+      }
+      dialog.st30-guide::backdrop { background: rgba(50, 40, 69, .55); }
+      dialog.st30-guide h3 { font-size: 24px; font-weight: 800; margin-bottom: 14px; }
+      dialog.st30-guide ol { margin: 0 0 16px; padding-left: 24px; display: grid; gap: 10px; font-size: 16px; }
+      dialog.st30-guide p { margin: 0 0 22px; font-size: 15.5px; color: var(--ink-soft); }
+      dialog.st30-guide .btn { width: 100%; border: none; }
+      @media (max-width: 820px) {
+        .st30-stmt-grid { grid-template-columns: 1fr; }
+        .st30-steps { flex-direction: column; }
+        .st30-tipe.tanpa-skor { grid-template-columns: 44px 1fr; }
+        dialog.st30-guide { padding: 24px 20px 26px; }
+      }
 
       .st30-progress-row {
         display: flex; justify-content: space-between; align-items: baseline; gap: 14px;
@@ -808,8 +923,9 @@
             <h4>Manfaat yang kamu dapatkan</h4>
             <ul>
               <li>Kenali gambaran awal kekuatanmu</li>
+              <li>30 pernyataan dalam 3 tahap pilihan</li>
               <li>7 tipe kekuatan utama</li>
-              <li>Laporan hasil ST-30</li>
+              <li>Pratinjau laporan singkat</li>
               <li>Cocok sebagai langkah awal sebelum asesmen lengkap</li>
               <li>Tanpa sesi konsultasi</li>
             </ul>
@@ -913,79 +1029,133 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Asesmen ST-30 — Gratis</h2>
-          <p>Langsung kerjakan di sini, tanpa kode akses. Isi nama, nomor WhatsApp, dan persetujuan singkat dulu agar jawabanmu tersimpan untuk laporan hasil dan tindak lanjut konsultasi. Hasilmu muncul begitu selesai.</p>
+          <p>Langsung kerjakan di sini, tanpa kode akses. Isi form identitas dan persetujuan singkat dulu agar jawabanmu tersimpan untuk laporan hasil dan tindak lanjut konsultasi. Hasilmu muncul begitu selesai.</p>
         </div>
 
         <div class="st30-card" id="st30Card">
           <!-- Layar awal -->
           <div id="st30Intro">
             <span class="st30-badge">ST-30 · Gratis</span>
-            <h3 tabindex="-1" id="st30IntroTitle">Kenali 7 tipe kekuatan utamamu</h3>
-            <p class="st30-lead">ST-30 memetakan gambaran awal kekuatanmu dari 30 tipologi peran. Kamu akan menilai 60 pernyataan singkat, lalu menerima laporan berisi 7 tipe kekuatan teratasmu beserta profil 8 klaster kekuatan.</p>
+            <h3 tabindex="-1" id="st30IntroTitle">Kenali 7 kekuatan utamamu</h3>
+            <p class="st30-lead">ST-30 memetakan gambaran awal kekuatanmu dari 30 pernyataan dalam tiga tahap: pilih 10–20 pernyataan yang paling sesuai denganmu, tentukan 7 kekuatan utamamu, lalu identifikasi 5 area lemahmu. Pratinjau laporan singkatmu langsung muncul begitu selesai.</p>
             <ul class="st30-facts">
-              <li>60 pernyataan</li>
-              <li>±5–8 menit</li>
+              <li>30 pernyataan</li>
+              <li>3 tahap pilihan</li>
+              <li>±3–5 menit</li>
               <li>Hasil langsung di layar</li>
               <li>Tanpa kode akses</li>
             </ul>
             <div class="st30-instruksi">
-              <p><strong>Cara menilai:</strong> pilih jawaban berdasarkan <strong>rasa senang dan energi</strong> yang kamu rasakan saat melakukannya — bukan berdasarkan kemampuanmu saat ini, jabatanmu, atau yang menurutmu &ldquo;seharusnya&rdquo;. Jawablah spontan dan jujur; tidak ada jawaban yang benar atau salah.</p>
+              <p><strong>Cara memilih:</strong> pilih pernyataan yang paling <strong>sesuai, terasa natural, dan sering kamu lakukan</strong> — bukan berdasarkan jabatanmu atau yang menurutmu &ldquo;seharusnya&rdquo;. Jawablah jujur dan spontan; tidak ada jawaban yang benar atau salah.</p>
             </div>
             <div class="st30-identitas">
-              <div class="field">
-                <label for="st30Nama">Nama <span class="req">*</span></label>
-                <input type="text" id="st30Nama" autocomplete="name" placeholder="Contoh: Nadia" />
-                <p class="err">Nama wajib diisi.</p>
+              <div class="field full">
+                <label for="st30Email">Alamat Email <span class="req">*</span></label>
+                <input type="email" id="st30Email" autocomplete="email" placeholder="anda@email.com" />
+                <p class="err">Alamat email wajib diisi dengan format yang benar.</p>
+              </div>
+              <div class="field full">
+                <label for="st30Nama">Nama Lengkap <span class="req">*</span></label>
+                <input type="text" id="st30Nama" autocomplete="name" placeholder="Masukkan nama lengkap" />
+                <p class="err">Nama lengkap wajib diisi.</p>
+              </div>
+              <div class="field full">
+                <label for="st30Whatsapp">Nomor Handphone <span class="req">*</span></label>
+                <div class="st30-phone">
+                  <span class="prefix" aria-hidden="true">+62</span>
+                  <input type="tel" id="st30Whatsapp" autocomplete="tel" inputmode="tel" placeholder="812 3456 7890" aria-label="Nomor handphone, kode negara Indonesia +62" />
+                </div>
+                <p class="err">Nomor handphone wajib diisi dengan nomor Indonesia yang benar.</p>
               </div>
               <div class="field">
-                <label for="st30Whatsapp">Nomor WhatsApp <span class="req">*</span></label>
-                <input type="tel" id="st30Whatsapp" autocomplete="tel" inputmode="tel" placeholder="Contoh: 0812 3456 7890" />
-                <p class="err">Nomor WhatsApp wajib diisi dengan nomor yang benar.</p>
+                <label for="st30JenisKelamin">Jenis Kelamin <span class="req">*</span></label>
+                <select id="st30JenisKelamin" autocomplete="sex">
+                  <option value="">Pilih jenis kelamin</option>
+                  <option value="Laki-laki">Laki-laki</option>
+                  <option value="Perempuan">Perempuan</option>
+                </select>
+                <p class="err">Jenis kelamin wajib dipilih.</p>
               </div>
               <div class="field">
-                <label for="st30Email">Email <span class="opt">(opsional)</span></label>
-                <input type="email" id="st30Email" autocomplete="email" placeholder="nama@email.com" />
-                <p class="err">Format email belum benar.</p>
+                <label for="st30TanggalLahir">Tanggal Lahir <span class="req">*</span></label>
+                <input type="date" id="st30TanggalLahir" autocomplete="bday" />
+                <p class="err">Tanggal lahir wajib diisi dengan tanggal yang benar.</p>
+              </div>
+              <div class="field full">
+                <label for="st30Organisasi">Organisasi / Perusahaan <span class="req">*</span></label>
+                <input type="text" id="st30Organisasi" autocomplete="organization" placeholder="Nama organisasi atau perusahaan" />
+                <p class="err">Organisasi / perusahaan wajib diisi.</p>
               </div>
               <div class="field">
-                <label for="st30Usia">Usia <span class="opt">(opsional)</span></label>
-                <input type="number" id="st30Usia" inputmode="numeric" min="1" max="120" placeholder="Contoh: 21" />
-                <p class="err">Usia harus berupa angka yang wajar.</p>
+                <label for="st30Profesi">Profesi <span class="req">*</span></label>
+                <select id="st30Profesi">
+                  <option value="">Pilih profesi</option>
+                  <option value="Pelajar / Siswa">Pelajar / Siswa</option>
+                  <option value="Freelance">Freelance</option>
+                  <option value="Karyawan Swasta">Karyawan Swasta</option>
+                  <option value="Mahasiswa">Mahasiswa</option>
+                  <option value="Lainnya">Lainnya</option>
+                </select>
+                <p class="err">Profesi wajib dipilih.</p>
+              </div>
+              <div class="field" id="st30ProfesiLainnyaWrap" hidden>
+                <label for="st30ProfesiLainnya">Profesi Lainnya <span class="req">*</span></label>
+                <input type="text" id="st30ProfesiLainnya" placeholder="Tuliskan profesimu" />
+                <p class="err">Profesi lainnya wajib diisi.</p>
               </div>
               <div class="field">
-                <label for="st30Kota">Kota domisili <span class="opt">(opsional)</span></label>
-                <input type="text" id="st30Kota" autocomplete="address-level2" placeholder="Contoh: Surakarta" />
+                <label for="st30Provinsi">Provinsi <span class="req">*</span></label>
+                <select id="st30Provinsi" autocomplete="address-level1">
+                  <option value="">Pilih provinsi</option>
+                </select>
+                <p class="err">Provinsi wajib dipilih.</p>
+              </div>
+              <div class="field">
+                <label for="st30KotaKab">Kota / Kabupaten <span class="req">*</span></label>
+                <select id="st30KotaKab" autocomplete="address-level2" disabled>
+                  <option value="">Pilih provinsi dulu</option>
+                </select>
+                <p class="err">Kota / kabupaten wajib dipilih.</p>
               </div>
             </div>
             <label class="st30-consent" for="st30Consent">
               <input type="checkbox" id="st30Consent" />
-              <span>Saya setuju jawaban dan data kontak saya disimpan oleh admin TMA bersama Buna untuk keperluan laporan hasil dan tindak lanjut konsultasi.</span>
+              <span>Saya setuju data identitas dan jawaban saya disimpan oleh admin TMA bersama Buna untuk keperluan laporan hasil dan tindak lanjut konsultasi.</span>
             </label>
-            <p class="st30-form-note" id="st30FormNote">Isi nama dan nomor WhatsApp, lalu centang persetujuan di atas untuk mulai.</p>
+            <p class="st30-form-note" id="st30FormNote">Lengkapi semua form identitas di atas, lalu centang persetujuan untuk mulai.</p>
             <div class="st30-actions">
-              <button type="button" class="btn btn-terra" id="st30Mulai" disabled>Mulai Asesmen</button>
+              <button type="button" class="btn btn-terra" id="st30Mulai" disabled>Simpan &amp; Mulai Tes</button>
               <button type="button" class="btn btn-ghost" id="st30UlangAwal" hidden>Mulai dari Awal</button>
             </div>
             <p class="st30-resume-note" id="st30ResumeNote" hidden></p>
           </div>
 
-          <!-- Layar soal -->
+          <!-- Layar tiga tahap -->
           <div id="st30Quiz" hidden>
-            <div class="st30-progress-row">
-              <span id="st30ProgressText">Pernyataan 1 dari 60</span>
-              <span class="sisa" id="st30ProgressSisa">0 terjawab</span>
+            <div class="st30-steps" aria-label="Tahapan tes ST-30">
+              <div class="st30-step" id="st30Step1"><span class="no">1</span><span>Pilih 10–20 Pernyataan</span></div>
+              <div class="st30-step" id="st30Step2"><span class="no">2</span><span>Tentukan 7 Kekuatan Utama</span></div>
+              <div class="st30-step" id="st30Step3"><span class="no">3</span><span>Identifikasi 5 Area Lemah</span></div>
             </div>
-            <div class="st30-bar" role="progressbar" aria-label="Progres asesmen ST-30" aria-valuemin="0" aria-valuemax="60" aria-valuenow="0" id="st30Bar">
-              <div class="st30-bar-fill" id="st30BarFill"></div>
-            </div>
-            <p class="st30-q" tabindex="-1" id="st30Question"></p>
-            <p class="st30-q-hint">Seberapa &ldquo;kamu&rdquo; pernyataan ini, berdasarkan rasa senang dan energimu?</p>
-            <div class="st30-scale" role="radiogroup" aria-label="Pilihan jawaban 1 sampai 5" id="st30Scale"></div>
+            <h3 class="st30-stage-title" tabindex="-1" id="st30StageTitle"></h3>
+            <p class="st30-lead" id="st30StageInstruksi"></p>
+            <span class="st30-counter belum" id="st30Counter" role="status" aria-live="polite"></span>
+            <div class="st30-stmt-grid" id="st30StmtGrid"></div>
             <div class="st30-nav">
               <button type="button" class="btn btn-ghost" id="st30Back">← Kembali</button>
-              <button type="button" class="btn btn-terra" id="st30Next" disabled>Berikutnya →</button>
+              <button type="button" class="btn btn-terra" id="st30Next" disabled>Lanjut →</button>
             </div>
-            <p class="st30-resume-note">Jawabanmu tersimpan otomatis di perangkat ini — kamu boleh berhenti dan melanjutkannya nanti dari halaman ini.</p>
+            <p class="st30-resume-note">Pilihanmu tersimpan otomatis di perangkat ini — kamu boleh berhenti dan melanjutkannya nanti dari halaman ini.</p>
+            <dialog class="st30-guide" id="st30Guide" aria-labelledby="st30GuideTitle">
+              <h3 id="st30GuideTitle">Panduan Tes ST-30</h3>
+              <ol>
+                <li><strong>Tahap 1 — Pilih 10–20 Pernyataan</strong> yang paling sesuai, terasa natural, dan sering kamu lakukan.</li>
+                <li><strong>Tahap 2 — Tentukan 7 Kekuatan Utama</strong> dari pernyataan yang kamu pilih di tahap 1.</li>
+                <li><strong>Tahap 3 — Identifikasi 5 Area Lemah</strong> dari pernyataan yang tidak kamu pilih di tahap 1.</li>
+              </ol>
+              <p>Tidak ada jawaban yang benar atau salah. Jawablah dengan jujur sesuai dirimu yang sebenarnya.</p>
+              <button type="button" class="btn btn-terra" id="st30GuideMulai">Siap, Mulai Tes!</button>
+            </dialog>
           </div>
 
           <!-- Layar hasil -->
@@ -1768,37 +1938,41 @@
             font("bold", 8.6); warna(PINK_GELAP);
             doc.text(bersih("Klaster " + (r.cluster || "") + (r.clusterDesc ? " — " + r.clusterDesc : "")),
               L + 20, y + 13.8);
-            font("bold", 17); warna(PINK_GELAP);
-            doc.text(String(r.score), R - 14, y + 10.5, { align: "right" });
-            font("normal", 8.5); warna(INK_SOFT);
-            doc.text("dari " + maks, R - 14, y + 15, { align: "right" });
+            if (r.score !== null && r.score !== undefined) {
+              font("bold", 17); warna(PINK_GELAP);
+              doc.text(String(r.score), R - 14, y + 10.5, { align: "right" });
+              font("normal", 8.5); warna(INK_SOFT);
+              doc.text("dari " + maks, R - 14, y + 15, { align: "right" });
+            }
             var yy = y + 20;
             font("normal", 10); warna(INK);
             desc.forEach(function (ln) { doc.text(ln, L + 20, yy); yy += 5; });
             yy += 1;
             font("bold", 9); warna(UNGU);
-            doc.text("Aktivitas yang menghidupkan", L + 20, yy); yy += 4.6;
+            doc.text(bersih(r.labelAktivitas || "Aktivitas yang menghidupkan"), L + 20, yy); yy += 4.6;
             font("normal", 10); warna(INK);
             akt.forEach(function (ln) { doc.text(ln, L + 20, yy); yy += 5; });
             if (saran.length) {
               yy += 1;
               font("bold", 9); warna(UNGU);
-              doc.text("Saran pengembangan", L + 20, yy); yy += 4.6;
+              doc.text(bersih(r.labelSaran || "Saran pengembangan"), L + 20, yy); yy += 4.6;
               font("normal", 10); warna(INK);
               saran.forEach(function (ln) { doc.text(ln, L + 20, yy); yy += 5; });
             }
             y += tinggi + 4;
           }
 
-          function tabelPeringkat(top7, maks) {
+          function tabelPeringkat(top7, maks, judulTipe) {
             cukup(14 + top7.length * 8.5);
             isi(UNGU);
             doc.roundedRect(L, y, W, 9, 2, 2, "F");
             font("bold", 9.5); warna(PUTIH);
-            doc.text("Peringkat", L + 5, y + 6);
-            doc.text("Tipe kekuatan", L + 30, y + 6);
+            doc.text("No.", L + 5, y + 6);
+            doc.text(judulTipe || "Tipe kekuatan", L + 30, y + 6);
             doc.text("Klaster", L + 88, y + 6);
-            doc.text("Skor", R - 5, y + 6, { align: "right" });
+            if (maks !== null && maks !== undefined) {
+              doc.text("Skor", R - 5, y + 6, { align: "right" });
+            }
             y += 9;
             top7.forEach(function (r, i) {
               if (i % 2 === 0) { isi(UNGU_MUDA); doc.rect(L, y, W, 8.5, "F"); }
@@ -1808,8 +1982,10 @@
               doc.text(bersih(r.name), L + 30, y + 5.8);
               font("normal", 10); warna(INK);
               doc.text(bersih(r.cluster || ""), L + 88, y + 5.8);
-              font("bold", 10.5); warna(PINK_GELAP);
-              doc.text(r.score + "/" + maks, R - 5, y + 5.8, { align: "right" });
+              if (maks !== null && maks !== undefined && r.score !== null && r.score !== undefined) {
+                font("bold", 10.5); warna(PINK_GELAP);
+                doc.text(r.score + "/" + maks, R - 5, y + 5.8, { align: "right" });
+              }
               y += 8.5;
             });
             y += 4;
@@ -1883,19 +2059,48 @@
           if (data.intro) para(data.intro, { ukuran: 11, jarak: 2 });
 
           // ---------- Ringkasan 7 tipe utama ----------
-          judulSeksi("Ringkasan Hasil",
-            "Tujuh tipe peran yang paling menghidupkanmu saat ini, berdasarkan rasa senang dan energi yang dilaporkan. Skor menunjukkan energi, bukan kemahiran saat ini. Tipe dengan skor sama berarti setara.");
-          tabelPeringkat(data.top7, data.maksSkor);
-          judulGrafik("Grafik Skor 7 Tipe Teratas",
-            "semakin panjang batang, semakin besar rasa senang dan energi pada tipe itu (skala 0–" + data.maksSkor + "). Perhatikan polanya sebagai satu kesatuan, bukan satu tipe saja.");
-          grafikBatang(data.top7.map(function (r) {
-            return { label: r.rank + ". " + r.name, sub: "Klaster " + (r.cluster || ""),
-                     nilai: r.score, maks: data.maksSkor, nilaiTeks: r.score + "/" + data.maksSkor };
-          }), { warna: PINK });
+          if (data.tanpaSkor) {
+            judulSeksi("Ringkasan Hasil",
+              data.pratinjauPeserta
+                ? "Tujuh kekuatan utama yang kamu tentukan sendiri dari 30 pernyataan ST-30. Urutan mengikuti nomor pernyataan, bukan peringkat mutlak — ketujuhnya sama-sama kekuatan utamamu."
+                : "Tujuh kekuatan utama yang kamu tentukan sendiri dari 30 pernyataan ST-30, beserta 5 area lemah yang kamu kenali. Urutan di dalam tiap kelompok mengikuti nomor pernyataan, bukan peringkat mutlak — ketujuhnya sama-sama kekuatan utamamu.");
+            tabelPeringkat(data.top7, null);
+          } else {
+            judulSeksi("Ringkasan Hasil",
+              "Tujuh tipe peran yang paling menghidupkanmu saat ini, berdasarkan rasa senang dan energi yang dilaporkan. Skor menunjukkan energi, bukan kemahiran saat ini. Tipe dengan skor sama berarti setara.");
+            tabelPeringkat(data.top7, data.maksSkor);
+            judulGrafik("Grafik Skor 7 Tipe Teratas",
+              "semakin panjang batang, semakin besar rasa senang dan energi pada tipe itu (skala 0–" + data.maksSkor + "). Perhatikan polanya sebagai satu kesatuan, bukan satu tipe saja.");
+            grafikBatang(data.top7.map(function (r) {
+              return { label: r.rank + ". " + r.name, sub: "Klaster " + (r.cluster || ""),
+                       nilai: r.score, maks: data.maksSkor, nilaiTeks: r.score + "/" + data.maksSkor };
+            }), { warna: PINK });
+          }
 
           judulSeksi("Penjelasan 7 Tipe Kekuatan Utama",
             "Deskripsi singkat tiap tipe utama, aktivitas yang menghidupkannya, dan saran pengembangan yang bisa dicoba dalam skala kecil.");
           data.top7.forEach(function (r) { kartuTipe(r, data.maksSkor, true); });
+
+          if (!data.pratinjauPeserta && data.areaLemah && data.areaLemah.length) {
+            judulSeksi("5 Area Lemahmu",
+              "Lima tipe yang paling tidak sesuai denganmu saat ini. Area lemah bukan kelemahan mutlak — aktivitas terkait cenderung kurang natural bagimu, jadi kelola dengan dukungan orang lain dan pembagian peran, bukan dengan memaksakan diri.");
+            tabelPeringkat(data.areaLemah, null, "Tipe area lemah");
+            data.areaLemah.forEach(function (r) { kartuTipe(r, null, true); });
+          }
+          if (data.klasterSebaran && data.klasterSebaran.length) {
+            judulSeksi("Sebaran Klaster 7 Kekuatan Utama",
+              "Jumlah tipe kekuatan utamamu di tiap klaster. Klaster dengan jumlah terbanyak menunjukkan wilayah peran yang paling menonjol dalam dirimu.");
+            grafikBatang(data.klasterSebaran.slice().sort(function (a, b) { return b.nilai - a.nilai; })
+              .map(function (k) {
+                return { label: k.nama, sub: k.desc || "", nilai: k.nilai, maks: 7,
+                         nilaiTeks: k.nilai + " tipe" };
+              }), { warna: UNGU, labelW: 58 });
+          }
+          if (data.pilihanTahap1 && data.pilihanTahap1.length) {
+            judulSeksi("Pernyataan yang Kamu Pilih di Tahap 1",
+              data.pilihanTahap1.length + " pernyataan yang paling sesuai, terasa natural, dan sering kamu lakukan — dari sinilah 7 kekuatan utamamu ditentukan.");
+            daftarBerpoin(data.pilihanTahap1);
+          }
 
           if (data.pendukung && data.pendukung.length) {
             judulSeksi("Tipe Kekuatan Pendukung",
@@ -2182,8 +2387,8 @@
     <script>
       (function () {
         // ===== Asesmen ST-30 Gratis =====
-        // Bank 60 butir (2 per tipologi), 30 tipologi, 8 klaster.
-        // Skor tipologi = jumlah 2 butir (2–10); laporan gratis = 7 tipe teratas.
+        // Bank 30 tipologi, 8 klaster (dipakai bersama ST-30 Pro).
+        // ST-30 gratis: 30 pernyataan tiga tahap di bawah.
         var KLASTER = {
           "Headman": "memimpin & memengaruhi",
           "Networking": "membangun relasi",
@@ -2351,123 +2556,145 @@
         window.TMA_TIPE = TIPE;
         window.TMA_KLASTER = KLASTER;
 
-        var SKALA = [
-          { nilai: 1, label: "Sangat tidak saya" },
-          { nilai: 2, label: "Kurang saya" },
-          { nilai: 3, label: "Netral" },
-          { nilai: 4, label: "Saya" },
-          { nilai: 5, label: "Sangat saya" }
+        // ===== ST-30 gratis tiga tahap (adaptasi alur ST-30 resmi) =====
+        // Tahap 1: pilih 10–20 dari 30 pernyataan. Tahap 2: tentukan tepat 7
+        // kekuatan utama dari pilihan tahap 1. Tahap 3: kenali tepat 5 area
+        // lemah dari pernyataan yang tidak terpilih di tahap 1.
+        // Satu pernyataan per tipologi, urutan nomor mengikuti tema resmi
+        // dengan redaksi yang dimodifikasi.
+        var PERNYATAAN = [
+          { no: 1, tipe: "Administrator", teks: "Saya senang menata catatan, agenda, dan berkas kerja supaya semuanya rapi dan mudah ditemukan kembali." },
+          { no: 2, tipe: "Ambassador", teks: "Saya nyaman tampil mewakili kelompok dan menyampaikan kepentingan bersama kepada pihak di luar kelompok." },
+          { no: 3, tipe: "Analyst", teks: "Saya menikmati memahami persoalan melalui penalaran yang logis dan penguraian yang teliti." },
+          { no: 4, tipe: "Arranger", teks: "Saya senang menyelaraskan orang dan sumber daya supaya semua bergerak seirama menuju hasil." },
+          { no: 5, tipe: "Caretaker", teks: "Saya merasa bermakna ketika merawat orang lain dan menjaga kesejahteraan mereka." },
+          { no: 6, tipe: "Commander", teks: "Saya berani memimpin secara tegas, menghadapi persoalan secara langsung, dan memutuskan dengan cepat." },
+          { no: 7, tipe: "Communicator", teks: "Saya senang menyampaikan pesan secara jernih supaya mudah ditangkap oleh pendengarnya." },
+          { no: 8, tipe: "Creator", teks: "Saya berenergi ketika melahirkan gagasan atau karya baru yang memberi manfaat." },
+          { no: 9, tipe: "Designer", teks: "Saya menikmati merancang suatu pekerjaan secara terencana, terperinci, dan tepat." },
+          { no: 10, tipe: "Distributor", teks: "Saya senang menyalurkan barang atau informasi kepada pihak yang memerlukannya." },
+          { no: 11, tipe: "Educator", teks: "Saya menikmati mengajar dan mendampingi orang lain sampai mereka bertumbuh." },
+          { no: 12, tipe: "Evaluator", teks: "Saya senang mengamati dan memeriksa sesuatu dengan saksama sebelum memberi penilaian." },
+          { no: 13, tipe: "Explorer", teks: "Saya menikmati penyelidikan yang sistematis untuk mengungkap fakta yang sebenarnya." },
+          { no: 14, tipe: "Interpreter", teks: "Saya senang menjelaskan ulang suatu hal dengan bahasa yang lebih sederhana dan mudah dipahami." },
+          { no: 15, tipe: "Journalist", teks: "Saya senang mencari, mencatat, lalu menyebarkan informasi dan kabar keseharian." },
+          { no: 16, tipe: "Marketer", teks: "Saya menikmati menyusun strategi promosi yang membuat orang tertarik membeli." },
+          { no: 17, tipe: "Mediator", teks: "Saya senang menjadi penengah ketika ada pihak-pihak yang berselisih." },
+          { no: 18, tipe: "Motivator", teks: "Saya senang memberi semangat agar orang lain terus berjuang meraih tujuannya." },
+          { no: 19, tipe: "Operator", teks: "Saya nyaman mengoperasikan peralatan kerja dan memastikan semuanya tetap berfungsi." },
+          { no: 20, tipe: "Producer", teks: "Saya menikmati menghasilkan barang atau karya melalui proses yang tertata dan sistematis." },
+          { no: 21, tipe: "Quality Controller", teks: "Saya senang memeriksa mutu hasil pekerjaan berdasarkan standar yang telah ditetapkan." },
+          { no: 22, tipe: "Restorer", teks: "Saya puas ketika berhasil memperbaiki sesuatu hingga kembali baik, bahkan lebih baik dari semula." },
+          { no: 23, tipe: "Safekeeper", teks: "Saya senang menjaga keselamatan orang-orang dan lingkungan di sekitar saya." },
+          { no: 24, tipe: "Seller", teks: "Saya menikmati membujuk orang agar membeli barang atau jasa yang saya tawarkan." },
+          { no: 25, tipe: "Server", teks: "Saya senang melayani dan menolong orang lain dengan tulus." },
+          { no: 26, tipe: "Selector", teks: "Saya senang menentukan orang yang paling tepat untuk suatu tugas atau peran." },
+          { no: 27, tipe: "Strategist", teks: "Saya menikmati merencanakan langkah demi langkah untuk mencapai sebuah tujuan." },
+          { no: 28, tipe: "Synthesizer", teks: "Saya senang merangkai informasi, gagasan, dan sumber daya menjadi sesuatu yang baru dan bernilai." },
+          { no: 29, tipe: "Treasurer", teks: "Saya senang mengelola serta mencatat keuangan secara cermat dan rapi." },
+          { no: 30, tipe: "Visionary", teks: "Saya senang berpikir jauh ke depan dan membayangkan cita-cita di masa yang akan datang." }
         ];
+        var TIPE_BY_NAMA = {};
+        TIPE.forEach(function (t) { TIPE_BY_NAMA[t.nama] = t; });
+        PERNYATAAN.forEach(function (p) { p.info = TIPE_BY_NAMA[p.tipe]; });
+        function pernyataanByNo(no) { return PERNYATAAN[no - 1]; }
 
-        // Urutan butir diacak tetap (seed tetap): antar-klaster berselang-seling,
-        // pasangan butir satu tipologi tidak berurutan.
-        function mulberry32(seed) {
-          return function () {
-            seed |= 0; seed = (seed + 0x6D2B79F5) | 0;
-            var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
-            t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
-            return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-          };
-        }
-        var SEMUA_BUTIR = [];
-        TIPE.forEach(function (t, ti) {
-          t.butir.forEach(function (teks, bi) {
-            SEMUA_BUTIR.push({ id: ti + "-" + bi, tipe: ti, teks: teks });
-          });
-        });
-        var URUTAN = (function () {
-          var rand = mulberry32(30130);
-          var sisa = SEMUA_BUTIR.slice();
-          var hasil = [];
-          var prevTipe = -1, prevKlaster = "";
-          while (sisa.length) {
-            // Pasangan butir satu tipologi dijauhkan: tipe yang baru muncul
-            // dalam 8 pernyataan terakhir dihindari selama masih ada pilihan.
-            var baruMuncul = hasil.slice(-8).map(function (b) { return b.tipe; });
-            var kandidat = sisa.filter(function (b) {
-              return baruMuncul.indexOf(b.tipe) === -1 && TIPE[b.tipe].klaster !== prevKlaster;
-            });
-            if (!kandidat.length) {
-              kandidat = sisa.filter(function (b) {
-                return b.tipe !== prevTipe && TIPE[b.tipe].klaster !== prevKlaster;
-              });
-            }
-            if (!kandidat.length) {
-              kandidat = sisa.filter(function (b) { return b.tipe !== prevTipe; });
-            }
-            if (!kandidat.length) kandidat = sisa;
-            var pilih = kandidat[Math.floor(rand() * kandidat.length)];
-            hasil.push(pilih);
-            sisa.splice(sisa.indexOf(pilih), 1);
-            prevTipe = pilih.tipe;
-            prevKlaster = TIPE[pilih.tipe].klaster;
-          }
-          return hasil;
-        })();
-        var TOTAL = URUTAN.length; // 60
+        // 38 provinsi beserta kota/kabupatennya (Kepmendagri 300.2.2-2138/2025)
+        var WILAYAH = {"Aceh":["Kabupaten Aceh Selatan","Kabupaten Aceh Tenggara","Kabupaten Aceh Timur","Kabupaten Aceh Tengah","Kabupaten Aceh Barat","Kabupaten Aceh Besar","Kabupaten Pidie","Kabupaten Aceh Utara","Kabupaten Simeulue","Kabupaten Aceh Singkil","Kabupaten Bireuen","Kabupaten Aceh Barat Daya","Kabupaten Gayo Lues","Kabupaten Aceh Jaya","Kabupaten Nagan Raya","Kabupaten Aceh Tamiang","Kabupaten Bener Meriah","Kabupaten Pidie Jaya","Kota Banda Aceh","Kota Sabang","Kota Lhokseumawe","Kota Langsa","Kota Subulussalam"],"Sumatera Utara":["Kabupaten Tapanuli Tengah","Kabupaten Tapanuli Utara","Kabupaten Tapanuli Selatan","Kabupaten Nias","Kabupaten Langkat","Kabupaten Karo","Kabupaten Deli Serdang","Kabupaten Simalungun","Kabupaten Asahan","Kabupaten Labuhanbatu","Kabupaten Dairi","Kabupaten Toba","Kabupaten Mandailing Natal","Kabupaten Nias Selatan","Kabupaten Pakpak Bharat","Kabupaten Humbang Hasundutan","Kabupaten Samosir","Kabupaten Serdang Bedagai","Kabupaten Batu Bara","Kabupaten Padang Lawas Utara","Kabupaten Padang Lawas","Kabupaten Labuhanbatu Selatan","Kabupaten Labuhanbatu Utara","Kabupaten Nias Utara","Kabupaten Nias Barat","Kota Medan","Kota Pematangsiantar","Kota Sibolga","Kota Tanjungbalai","Kota Binjai","Kota Tebing Tinggi","Kota Padangsidimpuan","Kota Gunungsitoli"],"Sumatera Barat":["Kabupaten Pesisir Selatan","Kabupaten Solok","Kabupaten Sijunjung","Kabupaten Tanah Datar","Kabupaten Padang Pariaman","Kabupaten Agam","Kabupaten Lima Puluh Kota","Kabupaten Pasaman","Kabupaten Kepulauan Mentawai","Kabupaten Dharmasraya","Kabupaten Solok Selatan","Kabupaten Pasaman Barat","Kota Padang","Kota Solok","Kota Sawahlunto","Kota Padang Panjang","Kota Bukittinggi","Kota Payakumbuh","Kota Pariaman"],"Riau":["Kabupaten Kampar","Kabupaten Indragiri Hulu","Kabupaten Bengkalis","Kabupaten Indragiri Hilir","Kabupaten Pelalawan","Kabupaten Rokan Hulu","Kabupaten Rokan Hilir","Kabupaten Siak","Kabupaten Kuantan Singingi","Kabupaten Kepulauan Meranti","Kota Pekanbaru","Kota Dumai"],"Jambi":["Kabupaten Kerinci","Kabupaten Merangin","Kabupaten Sarolangun","Kabupaten Batanghari","Kabupaten Muaro Jambi","Kabupaten Tanjung Jabung Barat","Kabupaten Tanjung Jabung Timur","Kabupaten Bungo","Kabupaten Tebo","Kota Jambi","Kota Sungai Penuh"],"Sumatera Selatan":["Kabupaten Ogan Komering Ulu","Kabupaten Ogan Komering Ilir","Kabupaten Muara Enim","Kabupaten Lahat","Kabupaten Musi Rawas","Kabupaten Musi Banyuasin","Kabupaten Banyuasin","Kabupaten Ogan Komering Ulu Timur","Kabupaten Ogan Komering Ulu Selatan","Kabupaten Ogan Ilir","Kabupaten Empat Lawang","Kabupaten Penukal Abab Lematang Ilir","Kabupaten Musi Rawas Utara","Kota Palembang","Kota Pagar Alam","Kota Lubuk Linggau","Kota Prabumulih"],"Bengkulu":["Kabupaten Bengkulu Selatan","Kabupaten Rejang Lebong","Kabupaten Bengkulu Utara","Kabupaten Kaur","Kabupaten Seluma","Kabupaten Mukomuko","Kabupaten Lebong","Kabupaten Kepahiang","Kabupaten Bengkulu Tengah","Kota Bengkulu"],"Lampung":["Kabupaten Lampung Selatan","Kabupaten Lampung Tengah","Kabupaten Lampung Utara","Kabupaten Lampung Barat","Kabupaten Tulang Bawang","Kabupaten Tanggamus","Kabupaten Lampung Timur","Kabupaten Way Kanan","Kabupaten Pesawaran","Kabupaten Pringsewu","Kabupaten Mesuji","Kabupaten Tulang Bawang Barat","Kabupaten Pesisir Barat","Kota Bandar Lampung","Kota Metro"],"Kepulauan Bangka Belitung":["Kabupaten Bangka","Kabupaten Belitung","Kabupaten Bangka Selatan","Kabupaten Bangka Tengah","Kabupaten Bangka Barat","Kabupaten Belitung Timur","Kota Pangkal Pinang"],"Kepulauan Riau":["Kabupaten Bintan","Kabupaten Karimun","Kabupaten Natuna","Kabupaten Lingga","Kabupaten Kepulauan Anambas","Kota Batam","Kota Tanjung Pinang"],"Daerah Khusus Ibukota Jakarta":["Kabupaten Administrasi Kepulauan Seribu","Kota Administrasi Jakarta Pusat","Kota Administrasi Jakarta Utara ","Kota Administrasi Jakarta Barat","Kota Administrasi Jakarta Selatan","Kota Administrasi Jakarta Timur"],"Jawa Barat":["Kabupaten Bogor","Kabupaten Sukabumi","Kabupaten Cianjur","Kabupaten Bandung","Kabupaten Garut","Kabupaten Tasikmalaya","Kabupaten Ciamis","Kabupaten Kuningan","Kabupaten Cirebon","Kabupaten Majalengka","Kabupaten Sumedang","Kabupaten Indramayu","Kabupaten Subang","Kabupaten Purwakarta","Kabupaten Karawang","Kabupaten Bekasi","Kabupaten Bandung Barat","Kabupaten Pangandaran","Kota Bogor","Kota Sukabumi","Kota Bandung","Kota Cirebon","Kota Bekasi","Kota Depok","Kota Cimahi","Kota Tasikmalaya","Kota Banjar"],"Jawa Tengah":["Kabupaten Cilacap","Kabupaten Banyumas","Kabupaten Purbalingga","Kabupaten Banjarnegara","Kabupaten Kebumen","Kabupaten Purworejo","Kabupaten Wonosobo","Kabupaten Magelang","Kabupaten Boyolali","Kabupaten Klaten","Kabupaten Sukoharjo","Kabupaten Wonogiri","Kabupaten Karanganyar","Kabupaten Sragen","Kabupaten Grobogan","Kabupaten Blora","Kabupaten Rembang","Kabupaten Pati","Kabupaten Kudus","Kabupaten Jepara","Kabupaten Demak","Kabupaten Semarang","Kabupaten Temanggung","Kabupaten Kendal","Kabupaten Batang","Kabupaten Pekalongan","Kabupaten Pemalang","Kabupaten Tegal","Kabupaten Brebes","Kota Magelang","Kota Surakarta","Kota Salatiga","Kota Semarang","Kota Pekalongan","Kota Tegal"],"Daerah Istimewa Yogyakarta":["Kabupaten Kulon Progo","Kabupaten Bantul","Kabupaten Gunungkidul","Kabupaten Sleman","Kota Yogyakarta"],"Jawa Timur":["Kabupaten Pacitan","Kabupaten Ponorogo","Kabupaten Trenggalek","Kabupaten Tulungagung","Kabupaten Blitar","Kabupaten Kediri","Kabupaten Malang","Kabupaten Lumajang","Kabupaten Jember","Kabupaten Banyuwangi","Kabupaten Bondowoso","Kabupaten Situbondo","Kabupaten Probolinggo","Kabupaten Pasuruan","Kabupaten Sidoarjo","Kabupaten Mojokerto","Kabupaten Jombang","Kabupaten Nganjuk","Kabupaten Madiun","Kabupaten Magetan","Kabupaten Ngawi","Kabupaten Bojonegoro","Kabupaten Tuban","Kabupaten Lamongan","Kabupaten Gresik","Kabupaten Bangkalan","Kabupaten Sampang","Kabupaten Pamekasan","Kabupaten Sumenep","Kota Kediri","Kota Blitar","Kota Malang","Kota Probolinggo","Kota Pasuruan","Kota Mojokerto","Kota Madiun","Kota Surabaya","Kota Batu"],"Banten":["Kabupaten Pandeglang","Kabupaten Lebak","Kabupaten Tangerang","Kabupaten Serang","Kota Tangerang","Kota Cilegon","Kota Serang","Kota Tangerang Selatan"],"Bali":["Kabupaten Jembrana","Kabupaten Tabanan","Kabupaten Badung","Kabupaten Gianyar","Kabupaten Klungkung","Kabupaten Bangli","Kabupaten Karangasem","Kabupaten Buleleng","Kota Denpasar"],"Nusa Tenggara Barat":["Kabupaten Lombok Barat","Kabupaten Lombok Tengah","Kabupaten Lombok Timur","Kabupaten Sumbawa","Kabupaten Dompu","Kabupaten Bima","Kabupaten Sumbawa Barat","Kabupaten Lombok Utara","Kota Mataram","Kota Bima"],"Nusa Tenggara Timur":["Kabupaten Kupang","Kabupaten Timor Tengah Selatan","Kabupaten Timor Tengah Utara","Kabupaten Belu","Kabupaten Alor","Kabupaten Flores Timur","Kabupaten Sikka","Kabupaten Ende","Kabupaten Ngada","Kabupaten Manggarai","Kabupaten Sumba Timur","Kabupaten Sumba Barat","Kabupaten Lembata","Kabupaten Rote Ndao","Kabupaten Manggarai Barat","Kabupaten Nagekeo","Kabupaten Sumba Tengah","Kabupaten Sumba Barat Daya","Kabupaten Manggarai Timur","Kabupaten Sabu Raijua","Kabupaten Malaka","Kota Kupang"],"Kalimantan Barat":["Kabupaten Sambas","Kabupaten Mempawah","Kabupaten Sanggau","Kabupaten Ketapang","Kabupaten Sintang","Kabupaten Kapuas Hulu","Kabupaten Bengkayang","Kabupaten Landak","Kabupaten Sekadau","Kabupaten Melawi","Kabupaten Kayong Utara","Kabupaten Kubu Raya","Kota Pontianak","Kota Singkawang"],"Kalimantan Tengah":["Kabupaten Kotawaringin Barat","Kabupaten Kotawaringin Timur","Kabupaten Kapuas","Kabupaten Barito Selatan","Kabupaten Barito Utara","Kabupaten Katingan","Kabupaten Seruyan","Kabupaten Sukamara","Kabupaten Lamandau","Kabupaten Gunung Mas","Kabupaten Pulang Pisau","Kabupaten Murung Raya","Kabupaten Barito Timur","Kota Palangkaraya"],"Kalimantan Selatan":["Kabupaten Tanah Laut","Kabupaten Kotabaru","Kabupaten Banjar","Kabupaten Barito Kuala","Kabupaten Tapin","Kabupaten Hulu Sungai Selatan","Kabupaten Hulu Sungai Tengah","Kabupaten Hulu Sungai Utara","Kabupaten Tabalong","Kabupaten Tanah Bumbu","Kabupaten Balangan","Kota Banjarmasin","Kota Banjarbaru"],"Kalimantan Timur":["Kabupaten Paser","Kabupaten Kutai Kartanegara","Kabupaten Berau","Kabupaten Kutai Barat","Kabupaten Kutai Timur","Kabupaten Penajam Paser Utara","Kabupaten Mahakam Ulu","Kota Balikpapan","Kota Samarinda","Kota Bontang"],"Kalimantan Utara":["Kabupaten Bulungan","Kabupaten Malinau","Kabupaten Nunukan","Kabupaten Tana Tidung","Kota Tarakan"],"Sulawesi Utara":["Kabupaten Bolaang Mongondow","Kabupaten Minahasa","Kabupaten Kepulauan Sangihe","Kabupaten Kepulauan Talaud","Kabupaten Minahasa Selatan","Kabupaten Minahasa Utara","Kabupaten Minahasa Tenggara","Kabupaten Bolaang Mongondow Utara","Kabupaten Kep. Siau Tagulandang Biaro","Kabupaten Bolaang Mongondow Timur","Kabupaten Bolaang Mongondow Selatan","Kota Manado","Kota Bitung","Kota Tomohon","Kota Kotamobagu"],"Sulawesi Tengah":["Kabupaten Banggai","Kabupaten Poso","Kabupaten Donggala","Kabupaten Toli-Toli","Kabupaten Buol","Kabupaten Morowali","Kabupaten Banggai Kepulauan","Kabupaten Parigi Moutong","Kabupaten Tojo Una Una","Kabupaten Sigi","Kabupaten Banggai Laut","Kabupaten Morowali Utara","Kota Palu"],"Sulawesi Selatan":["Kabupaten Kepulauan Selayar","Kabupaten Bulukumba","Kabupaten Bantaeng","Kabupaten Jeneponto","Kabupaten Takalar","Kabupaten Gowa","Kabupaten Sinjai","Kabupaten Bone","Kabupaten Maros","Kabupaten Pangkajene dan Kepulauan","Kabupaten Barru","Kabupaten Soppeng","Kabupaten Wajo","Kabupaten Sidenreng Rappang","Kabupaten Pinrang","Kabupaten Enrekang","Kabupaten Luwu","Kabupaten Tana Toraja","Kabupaten Luwu Utara","Kabupaten Luwu Timur","Kabupaten Toraja Utara","Kota Makassar","Kota Parepare","Kota Palopo"],"Sulawesi Tenggara":["Kabupaten Kolaka","Kabupaten Konawe","Kabupaten Muna","Kabupaten Buton","Kabupaten Konawe Selatan","Kabupaten Bombana","Kabupaten Wakatobi","Kabupaten Kolaka Utara","Kabupaten Konawe Utara","Kabupaten Buton Utara","Kabupaten Kolaka Timur","Kabupaten Konawe Kepulauan","Kabupaten Muna Barat","Kabupaten Buton Tengah","Kabupaten Buton Selatan","Kota Kendari","Kota Bau Bau"],"Gorontalo":["Kabupaten Gorontalo","Kabupaten Boalemo","Kabupaten Bone Bolango","Kabupaten Pohuwato","Kabupaten Gorontalo Utara","Kota Gorontalo"],"Sulawesi Barat":["Kabupaten Pasangkayu","Kabupaten Mamuju","Kabupaten Mamasa","Kabupaten Polewali Mandar","Kabupaten Majene","Kabupaten Mamuju Tengah"],"Maluku":["Kabupaten Maluku Tengah","Kabupaten Maluku Tenggara","Kabupaten Kepulauan Tanimbar","Kabupaten Buru","Kabupaten Seram Bagian Timur","Kabupaten Seram Bagian Barat","Kabupaten Kepulauan Aru","Kabupaten Maluku Barat Daya","Kabupaten Buru Selatan","Kota Ambon","Kota Tual"],"Maluku Utara":["Kabupaten Halmahera Barat","Kabupaten Halmahera Tengah","Kabupaten Halmahera Utara","Kabupaten Halmahera Selatan","Kabupaten Kepulauan Sula","Kabupaten Halmahera Timur","Kabupaten Pulau Morotai","Kabupaten Pulau Taliabu","Kota Ternate","Kota Tidore Kepulauan"],"Papua":["Kabupaten Jayapura","Kabupaten Kepulauan Yapen","Kabupaten Biak Numfor","Kabupaten Sarmi","Kabupaten Keerom","Kabupaten Waropen","Kabupaten Supiori","Kabupaten Mamberamo Raya","Kota Jayapura"],"Papua Barat":["Kabupaten Manokwari","Kabupaten Fak Fak","Kabupaten Teluk Bintuni","Kabupaten Teluk Wondama","Kabupaten Kaimana","Kabupaten Manokwari Selatan","Kabupaten Pegunungan Arfak"],"Papua Selatan":["Kabupaten Merauke","Kabupaten Boven Digoel","Kabupaten Mappi","Kabupaten Asmat"],"Papua Tengah":["Kabupaten Nabire","Kabupaten Puncak Jaya","Kabupaten Paniai","Kabupaten Mimika","Kabupaten Puncak","Kabupaten Dogiyai","Kabupaten Intan Jaya","Kabupaten Deiyai"],"Papua Pegunungan":["Kabupaten Jayawijaya","Kabupaten Pegunungan Bintang","Kabupaten Yahukimo","Kabupaten Tolikara","Kabupaten Mamberamo Tengah","Kabupaten Yalimo","Kabupaten Lanny Jaya","Kabupaten Nduga"],"Papua Barat Daya":["Kabupaten Sorong","Kabupaten Sorong Selatan","Kabupaten Raja Ampat","Kabupaten Tambrauw","Kabupaten Maybrat","Kota Sorong"]};
 
         // ===== State & penyimpanan progres =====
         var LS_KEY = "tmaSt30Gratis";
         var state = {
-          nama: "", whatsapp: "", email: "", usia: "", kota: "", consent: false,
-          answers: {}, current: 0, finished: false,
-          startedAt: null, submissionId: null, submissionPayload: null, submissionStatus: null
+          email: "", nama: "", whatsapp: "", jenisKelamin: "", tanggalLahir: "",
+          organisasi: "", profesi: "", profesiLainnya: "", provinsi: "", kotaKab: "",
+          consent: false, tahap: 1, tahap1: [], tahap2: [], tahap3: [],
+          finished: false, startedAt: null,
+          submissionId: null, submissionPayload: null, submissionStatus: null
         };
+        function daftarNoValid(v) {
+          if (!Array.isArray(v)) return [];
+          var seen = {}, out = [];
+          v.forEach(function (n) {
+            n = parseInt(n, 10);
+            if (n >= 1 && n <= 30 && !seen[n]) { seen[n] = true; out.push(n); }
+          });
+          return out.sort(function (a, b) { return a - b; });
+        }
         try {
           var raw = localStorage.getItem(LS_KEY);
           if (raw) {
             var parsed = JSON.parse(raw);
             if (parsed && typeof parsed === "object") {
-              state.nama = typeof parsed.nama === "string" ? parsed.nama : "";
-              state.whatsapp = typeof parsed.whatsapp === "string" ? parsed.whatsapp : "";
-              state.email = typeof parsed.email === "string" ? parsed.email : "";
-              state.usia = typeof parsed.usia === "string" ? parsed.usia : "";
-              state.kota = typeof parsed.kota === "string" ? parsed.kota : "";
+              ["email", "nama", "whatsapp", "jenisKelamin", "tanggalLahir",
+               "organisasi", "profesi", "profesiLainnya", "provinsi", "kotaKab"]
+                .forEach(function (k) {
+                  state[k] = typeof parsed[k] === "string" ? parsed[k] : "";
+                });
               state.consent = !!parsed.consent;
-              state.answers = (parsed.answers && typeof parsed.answers === "object") ? parsed.answers : {};
-              state.current = Math.min(Math.max(parseInt(parsed.current, 10) || 0, 0), TOTAL - 1);
-              state.finished = !!parsed.finished;
+              state.tahap1 = daftarNoValid(parsed.tahap1);
+              state.tahap2 = daftarNoValid(parsed.tahap2).filter(function (n) {
+                return state.tahap1.indexOf(n) !== -1;
+              });
+              state.tahap3 = daftarNoValid(parsed.tahap3).filter(function (n) {
+                return state.tahap1.indexOf(n) === -1;
+              });
+              state.tahap = Math.min(Math.max(parseInt(parsed.tahap, 10) || 1, 1), 3);
+              state.finished = !!parsed.finished && state.tahap2.length === 7
+                && state.tahap3.length === 5;
               state.startedAt = typeof parsed.startedAt === "string" ? parsed.startedAt : null;
               state.submissionId = typeof parsed.submissionId === "string" ? parsed.submissionId : null;
-              state.submissionPayload = (parsed.submissionPayload && typeof parsed.submissionPayload === "object")
+              state.submissionPayload = (parsed.submissionPayload && typeof parsed.submissionPayload === "object"
+                && parsed.submissionPayload.instrument_version === "st30-gratis-v2-tiga-tahap")
                 ? parsed.submissionPayload : null;
-              state.submissionStatus = typeof parsed.submissionStatus === "string" ? parsed.submissionStatus : null;
-              // Pengiriman yang terputus di tengah jalan dianggap belum tersimpan.
+              state.submissionStatus = state.submissionPayload
+                && typeof parsed.submissionStatus === "string" ? parsed.submissionStatus : null;
               if (state.submissionStatus === "sending") state.submissionStatus = "failed";
+              if (!state.submissionPayload) state.submissionId = null;
             }
           }
         } catch (e) {}
         function simpan() {
           try { localStorage.setItem(LS_KEY, JSON.stringify(state)); } catch (e) {}
         }
-        function jumlahTerjawab() {
-          var n = 0;
-          URUTAN.forEach(function (b) { if (state.answers[b.id]) n++; });
-          return n;
+        function adaProgres() {
+          return state.tahap1.length > 0 || state.tahap2.length > 0 || state.tahap3.length > 0;
+        }
+        function batalkanKiriman() {
+          if (state.submissionPayload) {
+            state.submissionId = null;
+            state.submissionPayload = null;
+            state.submissionStatus = null;
+          }
+          state.finished = false;
         }
 
         // ===== Elemen =====
         var elIntro = document.getElementById("st30Intro");
         var elQuiz = document.getElementById("st30Quiz");
         var elResult = document.getElementById("st30Result");
+        var elEmail = document.getElementById("st30Email");
         var elNama = document.getElementById("st30Nama");
         var elWhatsapp = document.getElementById("st30Whatsapp");
-        var elEmail = document.getElementById("st30Email");
-        var elUsia = document.getElementById("st30Usia");
-        var elKota = document.getElementById("st30Kota");
+        var elJenisKelamin = document.getElementById("st30JenisKelamin");
+        var elTanggalLahir = document.getElementById("st30TanggalLahir");
+        var elOrganisasi = document.getElementById("st30Organisasi");
+        var elProfesi = document.getElementById("st30Profesi");
+        var elProfesiLainnyaWrap = document.getElementById("st30ProfesiLainnyaWrap");
+        var elProfesiLainnya = document.getElementById("st30ProfesiLainnya");
+        var elProvinsi = document.getElementById("st30Provinsi");
+        var elKotaKab = document.getElementById("st30KotaKab");
         var elConsent = document.getElementById("st30Consent");
         var elFormNote = document.getElementById("st30FormNote");
         var btnMulai = document.getElementById("st30Mulai");
         var btnUlangAwal = document.getElementById("st30UlangAwal");
         var elResumeNote = document.getElementById("st30ResumeNote");
-        var elProgressText = document.getElementById("st30ProgressText");
-        var elProgressSisa = document.getElementById("st30ProgressSisa");
-        var elBar = document.getElementById("st30Bar");
-        var elBarFill = document.getElementById("st30BarFill");
-        var elQuestion = document.getElementById("st30Question");
-        var elScale = document.getElementById("st30Scale");
+        var elStageTitle = document.getElementById("st30StageTitle");
+        var elStageInstruksi = document.getElementById("st30StageInstruksi");
+        var elCounter = document.getElementById("st30Counter");
+        var elGrid = document.getElementById("st30StmtGrid");
         var btnBack = document.getElementById("st30Back");
         var btnNext = document.getElementById("st30Next");
+        var elGuide = document.getElementById("st30Guide");
         var card = document.getElementById("st30Card");
 
         function tampilkan(layar) {
@@ -2484,59 +2711,116 @@
           });
         }
 
-        // ===== Layar awal =====
-        function whatsappValid(v) {
+        // ===== Provinsi & kota/kabupaten =====
+        Object.keys(WILAYAH).forEach(function (prov) {
+          var o = document.createElement("option");
+          o.value = prov; o.textContent = prov;
+          elProvinsi.appendChild(o);
+        });
+        function isiKotaKab(provinsi, terpilih) {
+          elKotaKab.innerHTML = "";
+          var awal = document.createElement("option");
+          awal.value = "";
+          awal.textContent = provinsi ? "Pilih kota / kabupaten" : "Pilih provinsi dulu";
+          elKotaKab.appendChild(awal);
+          (WILAYAH[provinsi] || []).forEach(function (kota) {
+            var o = document.createElement("option");
+            o.value = kota; o.textContent = kota;
+            elKotaKab.appendChild(o);
+          });
+          elKotaKab.disabled = !provinsi;
+          elKotaKab.value = terpilih && (WILAYAH[provinsi] || []).indexOf(terpilih) !== -1
+            ? terpilih : "";
+        }
+
+        // ===== Layar awal: form identitas =====
+        function nomorLokal(v) {
           var digit = String(v || "").replace(/\D/g, "");
-          return digit.length >= 9 && digit.length <= 15;
+          if (digit.indexOf("62") === 0) digit = digit.slice(2);
+          if (digit.charAt(0) === "0") digit = digit.slice(1);
+          return digit;
         }
-        function emailValid(v) {
-          return v === "" || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        function whatsappValid(v) { return /^8\d{8,12}$/.test(nomorLokal(v)); }
+        function emailValid(v) { return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v); }
+        function tanggalLahirValid(v) {
+          if (!/^\d{4}-\d{2}-\d{2}$/.test(v || "")) return false;
+          var d = new Date(v + "T00:00:00");
+          if (isNaN(d.getTime())) return false;
+          var kini = new Date();
+          return d.getFullYear() >= 1900 && d <= kini;
         }
-        function usiaValid(v) {
-          if (v === "") return true;
-          var n = Number(v);
-          return isFinite(n) && Math.floor(n) === n && n >= 1 && n <= 120;
+        function umurDari(tanggalLahir) {
+          var lahir = new Date(tanggalLahir + "T00:00:00");
+          if (isNaN(lahir.getTime())) return null;
+          var kini = new Date();
+          var umur = kini.getFullYear() - lahir.getFullYear();
+          var m = kini.getMonth() - lahir.getMonth();
+          if (m < 0 || (m === 0 && kini.getDate() < lahir.getDate())) umur--;
+          return umur >= 0 && umur <= 120 ? umur : null;
         }
         function identitasValid() {
-          return state.nama.trim() !== "" && whatsappValid(state.whatsapp)
-            && emailValid(state.email.trim()) && usiaValid(state.usia.trim())
+          return emailValid(state.email.trim())
+            && state.nama.trim() !== ""
+            && whatsappValid(state.whatsapp)
+            && (state.jenisKelamin === "Laki-laki" || state.jenisKelamin === "Perempuan")
+            && tanggalLahirValid(state.tanggalLahir)
+            && state.organisasi.trim() !== ""
+            && state.profesi !== ""
+            && (state.profesi !== "Lainnya" || state.profesiLainnya.trim() !== "")
+            && !!WILAYAH[state.provinsi]
+            && (WILAYAH[state.provinsi] || []).indexOf(state.kotaKab) !== -1
             && state.consent;
         }
         function tandaiInvalid(input, bad) {
-          var field = input.parentNode;
+          var field = input.closest ? input.closest(".field") : input.parentNode;
           if (field) field.classList.toggle("invalid", bad);
           input.setAttribute("aria-invalid", bad ? "true" : "false");
         }
         function validasiIntro() {
-          tandaiInvalid(elNama, elNama.value.trim() === "" && elNama.dataset.touched === "1");
-          tandaiInvalid(elWhatsapp, !whatsappValid(elWhatsapp.value) && elWhatsapp.dataset.touched === "1");
-          tandaiInvalid(elEmail, !emailValid(elEmail.value.trim()));
-          tandaiInvalid(elUsia, !usiaValid(elUsia.value.trim()));
+          function cek(el, buruk) {
+            tandaiInvalid(el, buruk && el.dataset.touched === "1");
+          }
+          cek(elEmail, !emailValid(elEmail.value.trim()));
+          cek(elNama, elNama.value.trim() === "");
+          cek(elWhatsapp, !whatsappValid(elWhatsapp.value));
+          cek(elJenisKelamin, elJenisKelamin.value === "");
+          cek(elTanggalLahir, !tanggalLahirValid(elTanggalLahir.value));
+          cek(elOrganisasi, elOrganisasi.value.trim() === "");
+          cek(elProfesi, elProfesi.value === "");
+          cek(elProfesiLainnya, elProfesi.value === "Lainnya"
+            && elProfesiLainnya.value.trim() === "");
+          cek(elProvinsi, elProvinsi.value === "");
+          cek(elKotaKab, elKotaKab.value === "");
           var ok = identitasValid();
           btnMulai.disabled = !ok;
           elFormNote.hidden = ok;
           return ok;
         }
         function segarkanIntro() {
-          elNama.value = state.nama || "";
-          elWhatsapp.value = state.whatsapp || "";
           elEmail.value = state.email || "";
-          elUsia.value = state.usia || "";
-          elKota.value = state.kota || "";
+          elNama.value = state.nama || "";
+          elWhatsapp.value = state.whatsapp ? nomorLokal(state.whatsapp) : "";
+          elJenisKelamin.value = state.jenisKelamin || "";
+          elTanggalLahir.value = state.tanggalLahir || "";
+          elOrganisasi.value = state.organisasi || "";
+          elProfesi.value = state.profesi || "";
+          elProfesiLainnyaWrap.hidden = state.profesi !== "Lainnya";
+          elProfesiLainnya.value = state.profesiLainnya || "";
+          elProvinsi.value = WILAYAH[state.provinsi] ? state.provinsi : "";
+          isiKotaKab(elProvinsi.value, state.kotaKab);
           elConsent.checked = !!state.consent;
-          var terjawab = jumlahTerjawab();
-          if (state.finished && terjawab === TOTAL) {
-            btnMulai.textContent = "Lihat Hasil Terakhir";
+          if (state.finished) {
             btnUlangAwal.hidden = false;
             elResumeNote.hidden = false;
-            elResumeNote.textContent = "Kamu sudah menyelesaikan ST-30 di perangkat ini. Hasil terakhirmu masih tersimpan.";
-          } else if (terjawab > 0) {
-            btnMulai.textContent = "Lanjutkan Asesmen (" + terjawab + "/" + TOTAL + ")";
+            elResumeNote.textContent = "Kamu sudah menyelesaikan ST-30 di perangkat ini. "
+              + "Klik Simpan & Mulai Tes untuk melihat hasil terakhirmu, atau Mulai dari Awal untuk mengulang.";
+          } else if (adaProgres()) {
             btnUlangAwal.hidden = false;
             elResumeNote.hidden = false;
-            elResumeNote.textContent = "Progresmu tersimpan di perangkat ini: " + terjawab + " dari " + TOTAL + " pernyataan sudah terjawab.";
+            elResumeNote.textContent = "Progresmu tersimpan di perangkat ini: tahap 1 terpilih "
+              + state.tahap1.length + " pernyataan, kekuatan utama " + state.tahap2.length
+              + "/7, area lemah " + state.tahap3.length + "/5.";
           } else {
-            btnMulai.textContent = "Mulai Asesmen";
             btnUlangAwal.hidden = true;
             elResumeNote.hidden = true;
             elResumeNote.textContent = "";
@@ -2544,19 +2828,57 @@
           validasiIntro();
         }
         [
-          [elNama, "nama"], [elWhatsapp, "whatsapp"], [elEmail, "email"],
-          [elUsia, "usia"], [elKota, "kota"]
+          [elEmail, "email"], [elNama, "nama"], [elWhatsapp, "whatsapp"],
+          [elJenisKelamin, "jenisKelamin"], [elTanggalLahir, "tanggalLahir"],
+          [elOrganisasi, "organisasi"], [elProfesiLainnya, "profesiLainnya"]
         ].forEach(function (pasangan) {
           var input = pasangan[0], kunci = pasangan[1];
-          input.addEventListener("input", function () {
+          function berubah() {
             state[kunci] = input.value.trim();
             simpan();
             validasiIntro();
-          });
+          }
+          input.addEventListener("input", berubah);
+          input.addEventListener("change", berubah);
           input.addEventListener("blur", function () {
             input.dataset.touched = "1";
             validasiIntro();
           });
+        });
+        elProfesi.addEventListener("change", function () {
+          state.profesi = elProfesi.value;
+          elProfesiLainnyaWrap.hidden = state.profesi !== "Lainnya";
+          if (state.profesi !== "Lainnya") {
+            state.profesiLainnya = "";
+            elProfesiLainnya.value = "";
+          }
+          simpan();
+          validasiIntro();
+          if (state.profesi === "Lainnya") elProfesiLainnya.focus();
+        });
+        elProfesi.addEventListener("blur", function () {
+          elProfesi.dataset.touched = "1";
+          validasiIntro();
+        });
+        elProvinsi.addEventListener("change", function () {
+          state.provinsi = elProvinsi.value;
+          state.kotaKab = "";
+          isiKotaKab(state.provinsi, "");
+          simpan();
+          validasiIntro();
+        });
+        elProvinsi.addEventListener("blur", function () {
+          elProvinsi.dataset.touched = "1";
+          validasiIntro();
+        });
+        elKotaKab.addEventListener("change", function () {
+          state.kotaKab = elKotaKab.value;
+          simpan();
+          validasiIntro();
+        });
+        elKotaKab.addEventListener("blur", function () {
+          elKotaKab.dataset.touched = "1";
+          validasiIntro();
         });
         elConsent.addEventListener("change", function () {
           state.consent = elConsent.checked;
@@ -2564,36 +2886,49 @@
           validasiIntro();
         });
         btnMulai.addEventListener("click", function () {
+          state.email = elEmail.value.trim();
           state.nama = elNama.value.trim();
           state.whatsapp = elWhatsapp.value.trim();
-          state.email = elEmail.value.trim();
-          state.usia = elUsia.value.trim();
-          state.kota = elKota.value.trim();
+          state.jenisKelamin = elJenisKelamin.value;
+          state.tanggalLahir = elTanggalLahir.value;
+          state.organisasi = elOrganisasi.value.trim();
+          state.profesi = elProfesi.value;
+          state.profesiLainnya = elProfesiLainnya.value.trim();
+          state.provinsi = elProvinsi.value;
+          state.kotaKab = elKotaKab.value;
           state.consent = elConsent.checked;
+          [elEmail, elNama, elWhatsapp, elJenisKelamin, elTanggalLahir,
+           elOrganisasi, elProfesi, elProfesiLainnya, elProvinsi, elKotaKab]
+            .forEach(function (el) { el.dataset.touched = "1"; });
           if (!validasiIntro()) return;
-          if (state.finished && jumlahTerjawab() === TOTAL) {
+          if (state.finished) {
             simpan();
             renderHasil();
             tampilkan("result");
-            // Hasil lama yang belum pernah terkirim dikirim sekarang,
-            // setelah peserta mengisi identitas dan memberi persetujuan.
             if (!state.submissionPayload) {
               siapkanPayload();
               kirimJawaban();
             }
           } else {
-            if (!state.startedAt || jumlahTerjawab() === 0) {
+            if (!state.startedAt || !adaProgres()) {
               state.startedAt = new Date().toISOString();
             }
+            // Lanjutkan di tahap terjauh yang belum tuntas.
+            if (state.tahap1.length < 10) state.tahap = 1;
+            else if (state.tahap2.length < 7 && state.tahap < 2) state.tahap = 2;
+            else if (state.tahap2.length === 7 && state.tahap < 3) state.tahap = 3;
             simpan();
             tampilkan("quiz");
-            renderSoal(true);
+            renderTahap(true);
+            if (!adaProgres()) tampilkanPanduan();
           }
           gulirKeKartu();
         });
         function ulangiDariAwal() {
-          state.answers = {};
-          state.current = 0;
+          state.tahap = 1;
+          state.tahap1 = [];
+          state.tahap2 = [];
+          state.tahap3 = [];
           state.finished = false;
           state.startedAt = null;
           state.submissionId = null;
@@ -2607,85 +2942,146 @@
         }
         btnUlangAwal.addEventListener("click", ulangiDariAwal);
 
-        // ===== Layar soal =====
-        var optButtons = SKALA.map(function (s) {
-          var b = document.createElement("button");
-          b.type = "button";
-          b.className = "st30-opt";
-          b.setAttribute("role", "radio");
-          b.setAttribute("aria-checked", "false");
-          b.setAttribute("aria-label", s.nilai + " — " + s.label);
-          b.innerHTML = '<span class="angka">' + s.nilai + '</span><span class="label">' + s.label + "</span>";
-          b.addEventListener("click", function () { jawab(s.nilai); });
-          elScale.appendChild(b);
-          return b;
+        // ===== Dialog panduan =====
+        function tampilkanPanduan() {
+          if (elGuide && typeof elGuide.showModal === "function" && !elGuide.open) {
+            try { elGuide.showModal(); } catch (e) {}
+          }
+        }
+        document.getElementById("st30GuideMulai").addEventListener("click", function () {
+          if (elGuide && elGuide.open) elGuide.close();
+          elStageTitle.focus();
         });
 
-        function renderSoal(fokus) {
-          var butir = URUTAN[state.current];
-          var terjawab = jumlahTerjawab();
-          elProgressText.textContent = "Pernyataan " + (state.current + 1) + " dari " + TOTAL;
-          elProgressSisa.textContent = terjawab + "/" + TOTAL + " terjawab";
-          elBar.setAttribute("aria-valuenow", String(terjawab));
-          elBarFill.style.width = (terjawab / TOTAL * 100) + "%";
-          elQuestion.textContent = butir.teks;
-          var nilai = state.answers[butir.id] || 0;
-          optButtons.forEach(function (b, i) {
-            var aktif = SKALA[i].nilai === nilai;
-            b.classList.toggle("selected", aktif);
-            b.setAttribute("aria-checked", aktif ? "true" : "false");
+        // ===== Tiga tahap pilihan =====
+        var TAHAP = {
+          1: {
+            judul: "Tahap 1 — Pilih 10–20 Pernyataan",
+            instruksi: "Dari 30 pernyataan berikut, centang 10 sampai 20 pernyataan yang paling sesuai denganmu, terasa natural, dan sering kamu lakukan.",
+            min: 10, maks: 20, kunci: "tahap1",
+            sumber: function () { return PERNYATAAN; }
+          },
+          2: {
+            judul: "Tahap 2 — Tentukan 7 Kekuatan Utama",
+            instruksi: "Dari pernyataan yang kamu pilih di tahap 1, centang tepat 7 pernyataan yang paling kuat menggambarkan kekuatan utamamu.",
+            min: 7, maks: 7, kunci: "tahap2",
+            sumber: function () {
+              return state.tahap1.map(pernyataanByNo);
+            }
+          },
+          3: {
+            judul: "Tahap 3 — Identifikasi 5 Area Lemah",
+            instruksi: "Dari pernyataan yang tidak kamu pilih di tahap 1, centang tepat 5 pernyataan yang paling tidak sesuai denganmu sebagai area lemahmu.",
+            min: 5, maks: 5, kunci: "tahap3",
+            sumber: function () {
+              return PERNYATAAN.filter(function (p) {
+                return state.tahap1.indexOf(p.no) === -1;
+              });
+            }
+          }
+        };
+        function renderTahap(fokus) {
+          var cfg = TAHAP[state.tahap];
+          [1, 2, 3].forEach(function (n) {
+            var el = document.getElementById("st30Step" + n);
+            el.classList.toggle("aktif", n === state.tahap);
+            el.classList.toggle("selesai", n < state.tahap);
+            if (n === state.tahap) el.setAttribute("aria-current", "step");
+            else el.removeAttribute("aria-current");
           });
-          btnNext.disabled = !nilai;
-          btnNext.textContent = (state.current === TOTAL - 1 && terjawab === TOTAL)
-            ? "Lihat Hasil →" : "Berikutnya →";
-          if (fokus) elQuestion.focus();
+          elStageTitle.textContent = cfg.judul;
+          elStageInstruksi.textContent = cfg.instruksi;
+          elGrid.innerHTML = "";
+          cfg.sumber().forEach(function (p) {
+            var label = document.createElement("label");
+            label.className = "st30-stmt";
+            var cb = document.createElement("input");
+            cb.type = "checkbox";
+            cb.checked = state[cfg.kunci].indexOf(p.no) !== -1;
+            cb.setAttribute("aria-label", "Pernyataan " + p.no + ": " + p.teks);
+            label.classList.toggle("selected", cb.checked);
+            var no = document.createElement("span");
+            no.className = "no";
+            no.textContent = p.no;
+            var teks = document.createElement("span");
+            teks.textContent = p.teks;
+            label.appendChild(cb);
+            label.appendChild(no);
+            label.appendChild(teks);
+            cb.addEventListener("change", function () {
+              pilihPernyataan(p.no, cb, label);
+            });
+            elGrid.appendChild(label);
+          });
+          btnNext.textContent = state.tahap === 3 ? "Lihat Hasil →" : "Lanjut →";
+          perbaruiCounter();
+          if (fokus) elStageTitle.focus();
         }
-
-        function pertamaBelumTerjawab() {
-          for (var i = 0; i < TOTAL; i++) {
-            if (!state.answers[URUTAN[i].id]) return i;
-          }
-          return -1;
-        }
-        function maju() {
-          if (jumlahTerjawab() === TOTAL && state.current === TOTAL - 1) { selesai(); return; }
-          if (state.current < TOTAL - 1) {
-            state.current++;
+        function perbaruiCounter() {
+          var cfg = TAHAP[state.tahap];
+          var n = state[cfg.kunci].length;
+          var cukup = n >= cfg.min && n <= cfg.maks;
+          elCounter.classList.toggle("belum", !cukup);
+          if (cfg.min === cfg.maks) {
+            elCounter.textContent = "Terpilih " + n + " dari " + cfg.maks
+              + (cukup ? " — siap lanjut" : " — pilih tepat " + cfg.maks);
           } else {
-            var idx = pertamaBelumTerjawab();
-            if (idx === -1) { selesai(); return; }
-            state.current = idx;
+            elCounter.textContent = "Terpilih " + n + " pernyataan (pilih "
+              + cfg.min + "–" + cfg.maks + ")"
+              + (n < cfg.min ? " — kurang " + (cfg.min - n) + " lagi"
+                : n >= cfg.maks ? " — sudah maksimal" : " — siap lanjut");
           }
-          simpan();
-          renderSoal(true);
+          elGrid.classList.toggle("penuh", n >= cfg.maks);
+          btnNext.disabled = !cukup;
         }
-        var timerMaju = null;
-        function jawab(nilai) {
-          var butir = URUTAN[state.current];
-          state.answers[butir.id] = nilai;
-          state.finished = false;
-          // Jawaban berubah setelah penyelesaian sebelumnya: penyelesaian
-          // berikutnya adalah kiriman baru dengan ID baru.
-          if (state.submissionPayload) {
-            state.submissionId = null;
-            state.submissionPayload = null;
-            state.submissionStatus = null;
+        function pilihPernyataan(no, cb, label) {
+          var cfg = TAHAP[state.tahap];
+          var daftar = state[cfg.kunci];
+          if (cb.checked) {
+            if (daftar.length >= cfg.maks) {
+              cb.checked = false;
+              elCounter.textContent = "Sudah mencapai batas maksimal " + cfg.maks
+                + " pilihan — hapus satu pilihan dulu untuk menggantinya.";
+              return;
+            }
+            daftar.push(no);
+            daftar.sort(function (a, b) { return a - b; });
+          } else {
+            state[cfg.kunci] = daftar.filter(function (x) { return x !== no; });
           }
+          label.classList.toggle("selected", cb.checked);
+          // Pilihan tahap 1 berubah: tahap 2 & 3 disesuaikan sumbernya.
+          if (state.tahap === 1) {
+            state.tahap2 = state.tahap2.filter(function (x) {
+              return state.tahap1.indexOf(x) !== -1;
+            });
+            state.tahap3 = state.tahap3.filter(function (x) {
+              return state.tahap1.indexOf(x) === -1;
+            });
+          }
+          batalkanKiriman();
           simpan();
-          renderSoal(false);
-          if (timerMaju) clearTimeout(timerMaju);
-          timerMaju = setTimeout(maju, 140);
+          perbaruiCounter();
         }
         btnNext.addEventListener("click", function () {
-          if (timerMaju) clearTimeout(timerMaju);
-          maju();
+          var cfg = TAHAP[state.tahap];
+          var n = state[cfg.kunci].length;
+          if (n < cfg.min || n > cfg.maks) return;
+          if (state.tahap < 3) {
+            state.tahap++;
+            simpan();
+            renderTahap(true);
+            gulirKeKartu();
+          } else {
+            selesai();
+          }
         });
         btnBack.addEventListener("click", function () {
-          if (timerMaju) clearTimeout(timerMaju);
-          if (state.current > 0) {
-            state.current--;
+          if (state.tahap > 1) {
+            state.tahap--;
             simpan();
-            renderSoal(true);
+            renderTahap(true);
+            gulirKeKartu();
           } else {
             segarkanIntro();
             tampilkan("intro");
@@ -2693,13 +3089,6 @@
           }
         });
 
-        // ===== Hasil =====
-        function hitungSkor() {
-          return TIPE.map(function (t, ti) {
-            var skor = (state.answers[ti + "-0"] || 0) + (state.answers[ti + "-1"] || 0);
-            return { tipe: t, skor: skor };
-          });
-        }
         // ===== Penyimpanan jawaban ke admin =====
         var SUPABASE_URL = "https://tsvgrhxlxpvurlomnxoq.supabase.co";
         var SUPABASE_KEY = "sb_publishable_uvbxyABXYvPQlEeMpyAqXQ_xrAPMTGU";
@@ -2714,45 +3103,83 @@
             return v.toString(16);
           });
         }
-
+        function profesiTampil() {
+          return state.profesi === "Lainnya" && state.profesiLainnya.trim()
+            ? state.profesiLainnya.trim() : state.profesi;
+        }
+        function nomorInternasional() {
+          return "+62" + nomorLokal(state.whatsapp);
+        }
+        function rincianPilihan(daftar) {
+          return daftar.map(function (no) {
+            var p = pernyataanByNo(no);
+            return {
+              no: p.no, pernyataan: p.teks, tipe: p.tipe,
+              klaster: p.info ? p.info.klaster : ""
+            };
+          });
+        }
         function siapkanPayload() {
           if (state.submissionPayload) return state.submissionPayload;
           if (!state.submissionId) state.submissionId = buatUuid();
 
-          var answers = {};
-          TIPE.forEach(function (t, ti) {
-            answers[t.nama + "-1"] = state.answers[ti + "-0"] || 0;
-            answers[t.nama + "-2"] = state.answers[ti + "-1"] || 0;
+          var statusTipe = {};
+          var skorTipe = {};
+          PERNYATAAN.forEach(function (p) {
+            var status = state.tahap2.indexOf(p.no) !== -1 ? "kekuatan_utama"
+              : state.tahap3.indexOf(p.no) !== -1 ? "area_lemah"
+              : state.tahap1.indexOf(p.no) !== -1 ? "terpilih_tahap1" : "netral";
+            statusTipe[p.tipe] = status;
+            skorTipe[p.tipe] = status === "kekuatan_utama" ? 2
+              : status === "terpilih_tahap1" ? 1
+              : status === "area_lemah" ? -1 : 0;
           });
-          var typologyScores = {};
-          hitungSkor().forEach(function (r) { typologyScores[r.tipe.nama] = r.skor; });
-          var semua = hitungSkor().sort(function (a, b) {
-            return b.skor - a.skor || a.tipe.nama.localeCompare(b.tipe.nama);
+          var top7 = state.tahap2.map(function (no, i) {
+            var p = pernyataanByNo(no);
+            return {
+              rank: i + 1, name: p.tipe, cluster: p.info ? p.info.klaster : "",
+              score: null, statement_no: p.no, statement: p.teks
+            };
           });
-          var top7 = semua.slice(0, 7).map(function (r, i) {
-            return { rank: i + 1, name: r.tipe.nama, cluster: r.tipe.klaster, score: r.skor };
+          var sebaranKlaster = {};
+          Object.keys(KLASTER).forEach(function (k) { sebaranKlaster[k] = 0; });
+          top7.forEach(function (r) {
+            if (sebaranKlaster[r.cluster] !== undefined) sebaranKlaster[r.cluster]++;
           });
-          var clusterScores = {};
-          Object.keys(KLASTER).forEach(function (k) {
-            var anggota = hitungSkor().filter(function (r) { return r.tipe.klaster === k; });
-            var rata = anggota.reduce(function (s, r) { return s + r.skor; }, 0) / anggota.length;
-            clusterScores[k] = Math.round(rata * 100) / 100;
-          });
-          var usia = state.usia.trim() === "" ? null : parseInt(state.usia, 10);
 
           state.submissionPayload = {
             client_submission_id: state.submissionId,
             package: "ST-30",
-            instrument_version: "st30-gratis-v1",
+            instrument_version: "st30-gratis-v2-tiga-tahap",
             participant_name: state.nama.trim(),
-            email: state.email.trim() === "" ? null : state.email.trim(),
-            whatsapp: state.whatsapp.trim(),
-            age: isFinite(usia) ? usia : null,
-            city: state.kota.trim() === "" ? null : state.kota.trim(),
-            answers: answers,
-            typology_scores: typologyScores,
+            email: state.email.trim(),
+            whatsapp: nomorInternasional(),
+            age: umurDari(state.tanggalLahir),
+            city: state.kotaKab,
+            answers: {
+              identitas: {
+                alamat_email: state.email.trim(),
+                nama_lengkap: state.nama.trim(),
+                nomor_handphone: nomorInternasional(),
+                jenis_kelamin: state.jenisKelamin,
+                tanggal_lahir: state.tanggalLahir,
+                organisasi_perusahaan: state.organisasi.trim(),
+                profesi: state.profesi,
+                profesi_lainnya: state.profesi === "Lainnya"
+                  ? state.profesiLainnya.trim() : null,
+                provinsi: state.provinsi,
+                kota_kabupaten: state.kotaKab
+              },
+              st30_tiga_tahap: {
+                tahap1_pilihan: rincianPilihan(state.tahap1),
+                tahap2_kekuatan_utama: rincianPilihan(state.tahap2),
+                tahap3_area_lemah: rincianPilihan(state.tahap3)
+              },
+              status_tipologi: statusTipe
+            },
+            typology_scores: skorTipe,
             top7: top7,
-            cluster_scores: clusterScores,
+            cluster_scores: sebaranKlaster,
             consent: true,
             started_at: state.startedAt || null,
             completed_at: new Date().toISOString()
@@ -2769,7 +3196,7 @@
           el.className = "st30-save-status st30-no-print " +
             (status === "saved" ? "saved" : status === "failed" ? "failed" : "saving");
           if (status === "saved") {
-            el.innerHTML = "<p><strong>Jawabanmu tersimpan.</strong> Admin TMA bersama Buna sudah menerima jawaban dan data kontakmu untuk laporan hasil dan tindak lanjut konsultasi.</p>";
+            el.innerHTML = "<p><strong>Jawabanmu tersimpan.</strong> Admin TMA bersama Buna sudah menerima data identitas dan jawabanmu untuk laporan hasil dan tindak lanjut konsultasi.</p>";
           } else if (status === "failed") {
             el.innerHTML = "<p><strong>Jawabanmu belum berhasil tersimpan ke admin</strong> — mungkin koneksi internetmu terputus. Laporan hasilmu tetap tampil di bawah dan jawabanmu aman tersimpan di perangkat ini. Periksa koneksimu, lalu coba simpan lagi.</p>"
               + '<button type="button" class="btn btn-terra" id="st30RetrySave">Coba simpan lagi</button>';
@@ -2806,9 +3233,6 @@
             },
             body: JSON.stringify(payload)
           }).then(function (res) {
-            // 409 = ID kiriman yang sama sudah pernah diterima server
-            // (mis. kiriman pertama sebenarnya sampai, balasannya yang
-            // terputus) — jawaban sudah tersimpan, tidak dobel.
             if (res.ok || res.status === 409) {
               sedangMengirim = false;
               state.submissionStatus = "saved";
@@ -2832,145 +3256,247 @@
           kirimJawaban();
         }
 
-        function renderHasil() {
-          var semua = hitungSkor().sort(function (a, b) {
-            return b.skor - a.skor || a.tipe.nama.localeCompare(b.tipe.nama);
+        // ===== Hasil =====
+        var WARNA_KLASTER = {
+          "Headman": "#C2437B", "Networking": "#E07B39", "Servicing": "#3E9B6B",
+          "Thinking": "#2E6FB7", "Reasoning": "#5B8C5A", "Generating Idea": "#8A5FBF",
+          "Elementary": "#C9A227", "Technical": "#4A6FA5"
+        };
+        function petaKekuatanSvg(utama) {
+          var terpilih = {};
+          utama.forEach(function (p) { terpilih[p.tipe] = true; });
+          var urutan = [];
+          Object.keys(KLASTER).forEach(function (k) {
+            TIPE.filter(function (t) { return t.klaster === k; })
+              .forEach(function (t) { urutan.push(t); });
           });
-          var top7 = semua.slice(0, 7);
+          var cx = 320, cy = 302, rLuar = 158, rDalam = 92, rKlaster = 168;
+          function titik(r, sudut) {
+            return [cx + r * Math.cos(sudut), cy + r * Math.sin(sudut)];
+          }
+          function busur(r1, r2, a1, a2) {
+            var p1 = titik(r2, a1), p2 = titik(r2, a2);
+            var p3 = titik(r1, a2), p4 = titik(r1, a1);
+            var besar = (a2 - a1) > Math.PI ? 1 : 0;
+            return "M" + p1[0].toFixed(1) + " " + p1[1].toFixed(1)
+              + " A" + r2 + " " + r2 + " 0 " + besar + " 1 "
+              + p2[0].toFixed(1) + " " + p2[1].toFixed(1)
+              + " L" + p3[0].toFixed(1) + " " + p3[1].toFixed(1)
+              + " A" + r1 + " " + r1 + " 0 " + besar + " 0 "
+              + p4[0].toFixed(1) + " " + p4[1].toFixed(1) + " Z";
+          }
+          var langkah = 2 * Math.PI / urutan.length;
+          var svg = '<svg viewBox="0 0 640 604" role="img" aria-label="Peta roda 30 tipologi kekuatan per klaster; 7 kekuatan utama ditandai warna merah muda">'
+            + "<title>Peta Tipe Kekuatan</title>";
+          // Cincin klaster
+          var idx = 0;
+          Object.keys(KLASTER).forEach(function (k) {
+            var jumlah = TIPE.filter(function (t) { return t.klaster === k; }).length;
+            var a1 = -Math.PI / 2 + idx * langkah + 0.012;
+            var a2 = -Math.PI / 2 + (idx + jumlah) * langkah - 0.012;
+            svg += '<path d="' + busur(rKlaster, rKlaster + 9, a1, a2)
+              + '" fill="' + WARNA_KLASTER[k] + '"><title>Klaster '
+              + escapeHtml(k) + "</title></path>";
+            idx += jumlah;
+          });
+          urutan.forEach(function (t, i) {
+            var a1 = -Math.PI / 2 + i * langkah + 0.014;
+            var a2 = -Math.PI / 2 + (i + 1) * langkah - 0.014;
+            var aktif = !!terpilih[t.nama];
+            svg += '<path d="' + busur(rDalam, rLuar, a1, a2) + '" fill="'
+              + (aktif ? "#C2437B" : "#E9DEF3") + '" stroke="#FFFFFF" stroke-width="1.5">'
+              + "<title>" + escapeHtml(t.nama) + " — Klaster " + escapeHtml(t.klaster)
+              + (aktif ? " (kekuatan utama)" : "") + "</title></path>";
+            var tengah = (a1 + a2) / 2;
+            var lp = titik(rKlaster + 18, tengah);
+            var derajat = tengah * 180 / Math.PI;
+            var balik = derajat > 90 || derajat < -90;
+            var rotasi = balik ? derajat + 180 : derajat;
+            svg += '<text x="' + lp[0].toFixed(1) + '" y="' + lp[1].toFixed(1)
+              + '" font-size="12.5" font-weight="' + (aktif ? "800" : "600")
+              + '" fill="' + (aktif ? "#9C2F5F" : "#5E5570") + '" text-anchor="'
+              + (balik ? "end" : "start") + '" dominant-baseline="middle" transform="rotate('
+              + rotasi.toFixed(1) + " " + lp[0].toFixed(1) + " " + lp[1].toFixed(1) + ')">'
+              + escapeHtml(t.nama) + "</text>";
+          });
+          svg += '<circle cx="' + cx + '" cy="' + cy + '" r="' + (rDalam - 8)
+            + '" fill="#3A2A7D"></circle>'
+            + '<text x="' + cx + '" y="' + (cy - 12)
+            + '" text-anchor="middle" font-size="30" font-weight="800" fill="#FFF8FC">7</text>'
+            + '<text x="' + cx + '" y="' + (cy + 14)
+            + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="#E6D8F0">Kekuatan</text>'
+            + '<text x="' + cx + '" y="' + (cy + 34)
+            + '" text-anchor="middle" font-size="14.5" font-weight="700" fill="#E6D8F0">Utama</text>'
+            + "</svg>";
+          return svg;
+        }
+        function renderHasil() {
+          var utama = state.tahap2.map(pernyataanByNo);
           var nama = (state.nama || "").trim();
-          var tanggal = new Date().toLocaleDateString("id-ID", { day: "numeric", month: "long", year: "numeric" });
+          var selesaiPada = state.submissionPayload && state.submissionPayload.completed_at
+            ? new Date(state.submissionPayload.completed_at) : new Date();
+          var tanggalJam = selesaiPada.toLocaleDateString("id-ID",
+              { day: "numeric", month: "long", year: "numeric" })
+            + ", pukul " + selesaiPada.toLocaleTimeString("id-ID",
+              { hour: "2-digit", minute: "2-digit" }).replace(":", ".");
+          var tanggal = selesaiPada.toLocaleDateString("id-ID",
+            { day: "numeric", month: "long", year: "numeric" });
 
           var html = "";
-          html += '<span class="st30-badge">Laporan Hasil ST-30</span>';
-          html += '<h3 tabindex="-1" id="st30ResultTitle" class="st30-hasil-head">7 Tipe Kekuatan Utamamu</h3>';
-          html += '<p class="st30-hasil-untuk">' + (nama ? "Untuk <strong>" + escapeHtml(nama) + "</strong> · " : "") + tanggal + " · TMA bersama Buna</p>";
-          html += '<p class="st30-lead">Inilah tujuh tipe peran yang paling menghidupkanmu saat ini, berdasarkan rasa senang dan energi yang kamu laporkan.</p>';
+          html += '<span class="st30-badge">Pratinjau Laporan Singkat</span>';
+          html += '<h3 tabindex="-1" id="st30ResultTitle" class="st30-hasil-head">Hasil ST-30 Kamu</h3>';
+          html += '<dl class="st30-identitas-peserta">'
+            + "<div><dt>Nama</dt><dd>" + escapeHtml(nama || "—") + "</dd></div>"
+            + "<div><dt>Email</dt><dd>" + escapeHtml(state.email.trim() || "—") + "</dd></div>"
+            + "<div><dt>Tanggal / Jam Pengerjaan</dt><dd>" + escapeHtml(tanggalJam) + "</dd></div>"
+            + "</dl>";
+          html += '<div class="st30-tie-note">Ini adalah <strong>pratinjau laporan singkat</strong> hasil ST-30 kamu. Bagian lengkapnya — termasuk pendalaman hasil dan rekomendasi — tersedia di versi premium <strong>ST-30 Pro</strong>.</div>';
           html += '<div id="st30SaveStatus" class="st30-save-status st30-no-print saving" role="status" aria-live="polite"></div>';
-          html += '<div class="st30-tie-note"><strong>Catatan skor sama:</strong> tipe dengan skor yang sama berarti <strong>setara</strong> — urutan di antara tipe berskor sama tidak menunjukkan peringkat mutlak, melainkan sama-sama kuat dalam dirimu.</div>';
 
-          html += '<div class="st30-tipe-list">';
-          top7.forEach(function (r) {
-            var peringkat = 1 + semua.filter(function (x) { return x.skor > r.skor; }).length;
-            html += '<article class="st30-tipe">'
-              + '<span class="st30-rank" aria-label="Peringkat ' + peringkat + '">' + peringkat + "</span>"
-              + "<div>"
-              + "<h4>" + escapeHtml(r.tipe.nama) + "</h4>"
-              + '<p class="klaster">Klaster ' + escapeHtml(r.tipe.klaster) + " — " + escapeHtml(KLASTER[r.tipe.klaster]) + "</p>"
-              + "<p>" + escapeHtml(r.tipe.desc) + "</p>"
-              + '<p><span class="mini-label">Aktivitas yang menghidupkan:</span> ' + escapeHtml(r.tipe.aktivitas) + ".</p>"
-              + '<p><span class="mini-label">Saran pengembangan:</span> ' + escapeHtml(r.tipe.saran) + "</p>"
-              + "</div>"
-              + '<div class="st30-skor"><span class="nilai">' + r.skor + '</span><br><span class="dari">dari 10</span></div>'
-              + "</article>";
-          });
-          html += "</div>";
-
-          // Profil 8 klaster: rata-rata skor tipe di klaster, ternormalisasi ke /10.
-          var profil = Object.keys(KLASTER).map(function (k) {
-            var anggota = hitungSkor().filter(function (r) { return r.tipe.klaster === k; });
-            var rata = anggota.reduce(function (s, r) { return s + r.skor; }, 0) / anggota.length;
-            return { klaster: k, rata: rata, jumlah: anggota.length };
-          }).sort(function (a, b) { return b.rata - a.rata; });
-
-          html += '<h4 class="st30-subhead">Profil 8 Klaster Kekuatanmu</h4>';
-          html += '<p class="st30-subnote">Rata-rata skor tipe di tiap klaster (skala 0–10). Klaster teratas menunjukkan wilayah peran yang secara umum paling memberimu energi.</p>';
-          html += '<div class="st30-klaster-list">';
-          profil.forEach(function (p) {
-            var persen = Math.round(p.rata / 10 * 100);
-            var nilaiTeks = p.rata.toFixed(1).replace(".", ",");
-            html += '<div class="st30-klaster-row">'
-              + '<span class="nama-klaster">' + escapeHtml(p.klaster) + "<small>" + escapeHtml(KLASTER[p.klaster]) + " · " + p.jumlah + " tipe</small></span>"
-              + '<span class="st30-klaster-track"><span class="st30-klaster-fill" style="display:block;width:' + persen + '%"></span></span>'
-              + '<span class="nilai-klaster">' + nilaiTeks + "/10</span>"
-              + "</div>";
-          });
-          html += "</div>";
-
-          html += '<h4 class="st30-subhead">Cara Membaca Hasilmu</h4>';
-          html += '<ul class="st30-baca">'
-            + "<li><strong>Skor tinggi = menghidupkan.</strong> Skor menunjukkan seberapa besar rasa senang dan energi yang kamu rasakan, bukan seberapa mahir kamu saat ini. Kekuatan yang menghidupkan biasanya paling mudah dikembangkan.</li>"
-            + "<li><strong>Perhatikan polanya, bukan satu tipe saja.</strong> Kombinasi 7 tipe teratas dan klaster terkuatmu menggambarkan gaya khasmu berkontribusi — di situlah peran yang cocok untukmu biasanya berada.</li>"
-            + "<li><strong>Skor sama berarti setara.</strong> Jangan terpaku pada urutan; tipe-tipe berskor sama sama-sama layak kamu beri ruang.</li>"
-            + "<li><strong>Uji dalam aktivitas nyata.</strong> Pilih satu aktivitas yang menghidupkan dari laporan ini dan coba dalam skala kecil minggu ini, lalu rasakan energimu.</li>"
+          html += '<h4 class="st30-subhead">Peta Tipe Kekuatan</h4>';
+          html += '<p class="st30-subnote">Seluruh 30 tipologi kekuatan yang dikelompokkan per klaster. Tujuh kekuatan utamamu ditandai warna merah muda.</p>';
+          html += '<div class="st30-peta-wrap">' + petaKekuatanSvg(utama) + "</div>";
+          html += '<ul class="st30-peta-legenda">'
+            + Object.keys(KLASTER).map(function (k) {
+                return '<li><span class="dot" style="background:' + WARNA_KLASTER[k]
+                  + '"></span>' + escapeHtml(k) + "</li>";
+              }).join("")
             + "</ul>";
 
+          html += '<h4 class="st30-subhead">Tipe Kekuatan</h4>';
+          html += '<p class="st30-subnote">Tujuh kekuatan utama yang kamu tentukan dari 30 pernyataan ST-30.</p>';
+          html += '<div class="st30-kotak-kekuatan">'
+            + utama.map(function (p, i) {
+                var info = p.info || {};
+                var singkat = String(info.desc || "").split(". ")[0];
+                if (singkat && singkat.charAt(singkat.length - 1) !== ".") singkat += ".";
+                return '<div class="st30-kotak-baris">'
+                  + '<span class="st30-rank">' + (i + 1) + "</span>"
+                  + "<div><h4>" + escapeHtml(p.tipe)
+                  + ' <span class="klaster">· Klaster ' + escapeHtml(info.klaster || "")
+                  + "</span></h4>"
+                  + "<p>" + escapeHtml(singkat) + "</p></div></div>";
+              }).join("")
+            + "</div>";
+
+          html += '<div class="st30-upsell st30-no-print">'
+            + '<h4>Laporan Lengkap ST-30 — <span class="harga">Rp50.000</span></h4>'
+            + "<p>Buka laporan lengkapmu lewat paket <strong>ST-30 Pro</strong> untuk pendalaman hasil pratinjau ini, termasuk:</p>"
+            + "<ul>"
+            + "<li>Rekomendasi peran profesional yang selaras dengan kekuatanmu</li>"
+            + "<li>Peta minat untuk arah pendidikan dan karier</li>"
+            + "<li>Definisi lengkap 30 tipologi kekuatan</li>"
+            + "</ul>"
+            + '<div class="st30-actions">'
+            + '<button type="button" class="btn btn-terra" id="st30UpsellPro">Buka Laporan Lengkap ST-30 Pro — Rp50.000</button>'
+            + "</div></div>";
+
+          html += '<h4 class="st30-subhead">Cara Membaca Pratinjau Ini</h4>';
+          html += '<ul class="st30-baca">'
+            + "<li><strong>Kekuatan utama adalah wilayah naturalmu.</strong> Pernyataan yang kamu pilih adalah aktivitas yang terasa sesuai dan sering kamu lakukan — di situlah peran yang cocok untukmu biasanya berada.</li>"
+            + "<li><strong>Perhatikan polanya, bukan satu tipe saja.</strong> Kombinasi 7 kekuatan utama dan klasternya pada peta menggambarkan gaya khasmu berkontribusi.</li>"
+            + "<li><strong>Uji dalam aktivitas nyata.</strong> Pilih satu kekuatan dari laporan ini dan beri ruang lebih besar minggu ini, lalu rasakan energimu.</li>"
+            + "</ul>";
           html += '<div class="st30-disclaimer"><strong>Penting:</strong> hasil ST-30 ini adalah bahan refleksi pengembangan diri, <strong>bukan diagnosis psikologis, bukan alat seleksi</strong>, dan <strong>bukan hasil resmi Talents Mapping</strong>. Hasil resmi memerlukan asesmen lengkap dan sesi konsultasi profesional bersama Buna.</div>';
 
-          // CTA lanjutan (tidak ikut tercetak)
-          var barisWa = ["Halo Admin TMA bersama Buna, saya baru menyelesaikan asesmen ST-30 gratis."];
+          var barisWa = ["Halo Admin TMA bersama Buna, saya baru menyelesaikan asesmen ST-30 gratis (30 pernyataan, 3 tahap)."];
           if (nama) barisWa.push("Nama: " + nama);
-          barisWa.push("", "7 tipe kekuatan utama saya:");
-          top7.forEach(function (r, i) {
-            barisWa.push((i + 1) + ". " + r.tipe.nama + " (" + r.tipe.klaster + ") — skor " + r.skor + "/10");
+          barisWa.push("Domisili: " + state.kotaKab + ", " + state.provinsi);
+          barisWa.push("Profesi: " + profesiTampil());
+          barisWa.push("", "7 kekuatan utama saya:");
+          utama.forEach(function (p, i) {
+            barisWa.push((i + 1) + ". " + p.tipe + " (" + (p.info ? p.info.klaster : "") + ")");
           });
-          barisWa.push("", "Saya berminat melanjutkan ke ST-30 Pro / TMA Personal. Mohon info langkah berikutnya. Terima kasih.");
+          barisWa.push("", "Saya berminat membuka Laporan Lengkap ST-30 (ST-30 Pro, Rp50.000). Mohon info langkah berikutnya. Terima kasih.");
           var waHasil = "https://wa.me/6287850205276?text=" + encodeURIComponent(barisWa.join("\n"));
-          var waPro = "https://wa.me/6287850205276?text=" + encodeURIComponent(
-            "Halo Admin TMA bersama Buna, saya sudah mengerjakan ST-30 gratis" + (nama ? " (nama: " + nama + ")" : "") +
-            " dan ingin tahu lebih lanjut tentang ST-30 Pro (Rp50.000) — tipe pendukung, tipe kelemahan, dan glosarium 30 tipe. Terima kasih.");
-
-          html += '<div class="st30-cta-pro st30-no-print">'
-            + "<h4>Ingin gambaran yang lebih lengkap?</h4>"
-            + "<p><strong>ST-30 Pro (Rp50.000)</strong> membuka tipe kekuatan pendukungmu, tipe kelemahanmu, dan glosarium lengkap 30 tipe kekuatan. Untuk pendalaman bersama psikolog, <strong>TMA Personal (Rp150.000)</strong> sudah termasuk asesmen lengkap dan sesi konsultasi online 60 menit bersama Buna.</p>"
-            + '<div class="st30-actions">'
-            + '<a class="btn btn-terra" href="' + waPro + '" target="_blank" rel="noopener">Tanya ST-30 Pro via WhatsApp</a>'
-            + '<a class="btn btn-ghost" href="#daftar" id="st30CtaPersonal">Daftar TMA Personal</a>'
-            + "</div></div>";
 
           html += '<div class="st30-actions st30-no-print">'
             + '<a class="btn btn-terra" href="' + waHasil + '" target="_blank" rel="noopener">Kirim Ringkasan Hasil ke WhatsApp Admin</a>'
-            + '<button type="button" class="btn btn-ghost" id="st30Print">Unduh Laporan PDF</button>'
+            + '<button type="button" class="btn btn-ghost" id="st30Print">Unduh Pratinjau PDF</button>'
             + '<button type="button" class="btn btn-ghost" id="st30Ulangi">Ulangi Asesmen</button>'
             + "</div>"
-            + '<p class="st30-resume-note st30-no-print">Tombol Unduh Laporan PDF mengunduh laporanmu sebagai berkas PDF yang mudah dibuka dan dibagikan dari HP.</p>'
+            + '<p class="st30-resume-note st30-no-print">Tombol Unduh Pratinjau PDF mengunduh pratinjau laporan singkatmu sebagai berkas PDF yang mudah dibuka dan dibagikan dari HP.</p>'
             + '<div id="st30PdfStatus" class="st30-save-status st30-no-print failed" role="status" aria-live="polite" hidden></div>';
 
           elResult.innerHTML = html;
           perbaruiStatusSimpan();
+          var btnUpsell = document.getElementById("st30UpsellPro");
+          if (btnUpsell) {
+            btnUpsell.addEventListener("click", function () {
+              var tombolPaket = document.querySelector('[data-asesmen-paket="ST-30 Pro"]');
+              if (tombolPaket) tombolPaket.click();
+              var seksi = document.getElementById("asesmenPaket");
+              if (seksi) seksi.scrollIntoView({ behavior: "smooth", block: "start" });
+            });
+          }
 
           var btnPdf = document.getElementById("st30Print");
+          function keTipePdf(p, i, isLemah) {
+            var info = p.info || {};
+            return {
+              rank: i + 1, name: p.tipe, cluster: info.klaster || "",
+              clusterDesc: KLASTER[info.klaster] || "", score: null,
+              desc: "“" + p.teks + "” " + (info.desc || ""),
+              aktivitas: info.aktivitas || "",
+              labelAktivitas: isLemah ? "Aktivitas terkait" : "Aktivitas yang menghidupkan",
+              labelSaran: isLemah ? "Cara mengelola" : "Saran pengembangan",
+              saran: isLemah
+                ? "Kelola wilayah ini dengan dukungan orang lain dan pembagian peran yang jelas, bukan dengan memaksakan diri."
+                : (info.saran || "")
+            };
+          }
           function unduhPdfSt30() {
             var statusPdf = document.getElementById("st30PdfStatus");
             btnPdf.disabled = true;
             btnPdf.textContent = "Menyiapkan PDF…";
             if (statusPdf) statusPdf.hidden = true;
+            var tglLahir = state.tanggalLahir
+              ? new Date(state.tanggalLahir + "T00:00:00").toLocaleDateString("id-ID",
+                  { day: "numeric", month: "long", year: "numeric" })
+              : "—";
             var data = {
-              judul: "Laporan Hasil ST-30",
+              judul: "Pratinjau Laporan Singkat ST-30",
               paket: "ST-30",
               nama: nama,
               tanggal: tanggal,
-              intro: "Inilah tujuh tipe peran yang paling menghidupkanmu saat ini, berdasarkan rasa senang dan energi yang kamu laporkan pada 60 pernyataan ST-30.",
-              maksSkor: 10,
-              maksKlaster: 10,
-              top7: top7.map(function (r) {
+              kontak: [
+                ["Alamat Email", state.email.trim()],
+                ["Nomor Handphone", nomorInternasional()],
+                ["Jenis Kelamin", state.jenisKelamin],
+                ["Tanggal Lahir", tglLahir],
+                ["Organisasi / Perusahaan", state.organisasi.trim()],
+                ["Profesi", profesiTampil()],
+                ["Provinsi", state.provinsi],
+                ["Kota / Kabupaten", state.kotaKab]
+              ],
+              intro: "Pratinjau laporan singkat: inilah tujuh kekuatan utama yang kamu tentukan sendiri dari 30 pernyataan ST-30 dalam tiga tahap pilihan. Bagian lengkapnya tersedia di versi premium ST-30 Pro.",
+              pratinjauPeserta: true,
+              tanpaSkor: true,
+              maksSkor: null,
+              top7: utama.map(function (p, i) { return keTipePdf(p, i, false); }),
+              klasterSebaran: Object.keys(KLASTER).map(function (k) {
                 return {
-                  rank: 1 + semua.filter(function (x) { return x.skor > r.skor; }).length,
-                  name: r.tipe.nama, cluster: r.tipe.klaster,
-                  clusterDesc: KLASTER[r.tipe.klaster], score: r.skor,
-                  desc: r.tipe.desc, aktivitas: r.tipe.aktivitas, saran: r.tipe.saran
+                  nama: k, desc: KLASTER[k],
+                  nilai: utama.filter(function (p) {
+                    return p.info && p.info.klaster === k;
+                  }).length
                 };
               }),
-              klaster: Object.keys(KLASTER).map(function (k) {
-                var p = profil.filter(function (x) { return x.klaster === k; })[0];
-                return { nama: k, desc: KLASTER[k] + " · " + p.jumlah + " tipe",
-                         nilai: Math.round(p.rata * 100) / 100 };
-              }),
               caraBaca: [
-                "Skor tinggi = menghidupkan. Skor menunjukkan seberapa besar rasa senang dan energi yang kamu rasakan, bukan seberapa mahir kamu saat ini. Kekuatan yang menghidupkan biasanya paling mudah dikembangkan.",
-                "Perhatikan polanya, bukan satu tipe saja. Kombinasi 7 tipe teratas dan klaster terkuatmu menggambarkan gaya khasmu berkontribusi — di situlah peran yang cocok untukmu biasanya berada.",
-                "Skor sama berarti setara. Jangan terpaku pada urutan; tipe-tipe berskor sama sama-sama layak kamu beri ruang.",
-                "Uji dalam aktivitas nyata. Pilih satu aktivitas yang menghidupkan dari laporan ini dan coba dalam skala kecil minggu ini, lalu rasakan energimu."
+                "Kekuatan utama adalah wilayah naturalmu: aktivitas yang terasa sesuai dan sering kamu lakukan. Di situlah peran yang cocok untukmu biasanya berada.",
+                "Perhatikan polanya, bukan satu tipe saja: kombinasi 7 kekuatan utama dan klaster yang paling menonjol menggambarkan gaya khasmu berkontribusi.",
+                "Uji dalam aktivitas nyata: pilih satu aktivitas yang menghidupkan dari laporan ini dan coba dalam skala kecil minggu ini, lalu rasakan energimu."
               ],
-              langkahBerikutnya: "Ingin gambaran yang lebih lengkap? ST-30 Pro (Rp50.000) membuka tipe kekuatan pendukungmu, tipe yang kurang menghidupkan, dan glosarium lengkap 30 tipe kekuatan. Untuk pendalaman bersama psikolog, TMA Personal (Rp150.000) sudah termasuk asesmen lengkap dan sesi konsultasi online 60 menit bersama Buna. Hubungi admin via WhatsApp 0878 5020 5276 untuk melanjutkan."
+              langkahBerikutnya: "Buka Laporan Lengkap ST-30 lewat paket ST-30 Pro (Rp50.000) untuk rekomendasi peran profesional, peta minat, dan definisi lengkap 30 tipologi kekuatan. Untuk pendalaman bersama psikolog, TMA Personal (Rp150.000) sudah termasuk asesmen lengkap dan sesi konsultasi online 60 menit bersama Buna. Hubungi admin via WhatsApp 0878 5020 5276 untuk melanjutkan."
             };
-            window.TMA_PDF.unduh(data, window.TMA_PDF.namaBerkas("Laporan-ST30", nama))
+            window.TMA_PDF.unduh(data, window.TMA_PDF.namaBerkas("Pratinjau-ST30", nama))
               .then(function () {
                 btnPdf.disabled = false;
-                btnPdf.textContent = "Unduh Laporan PDF";
+                btnPdf.textContent = "Unduh Pratinjau PDF";
               })
               .catch(function () {
                 btnPdf.disabled = false;
-                btnPdf.textContent = "Unduh Laporan PDF";
+                btnPdf.textContent = "Unduh Pratinjau PDF";
                 if (statusPdf) {
                   statusPdf.hidden = false;
                   statusPdf.innerHTML = "<p><strong>Laporan PDF belum bisa dibuat</strong> — pustaka PDF gagal dimuat, mungkin koneksi internetmu terputus. Periksa koneksimu, lalu coba lagi.</p>"
@@ -4908,10 +5434,10 @@
 
           window.TMA_PDF.unduh(data, window.TMA_PDF.namaBerkas("Laporan", nama, paketAktif))
             .then(function () {
-              if (btnPdf) { btnPdf.disabled = false; btnPdf.textContent = "Unduh Laporan PDF"; }
+              if (btnPdf) { btnPdf.disabled = false; btnPdf.textContent = "Unduh Pratinjau PDF"; }
             })
             .catch(function () {
-              if (btnPdf) { btnPdf.disabled = false; btnPdf.textContent = "Unduh Laporan PDF"; }
+              if (btnPdf) { btnPdf.disabled = false; btnPdf.textContent = "Unduh Pratinjau PDF"; }
               if (statusPdf) {
                 statusPdf.hidden = false;
                 statusPdf.innerHTML = "<p><strong>Laporan PDF belum bisa dibuat</strong> — pustaka PDF gagal dimuat, mungkin koneksi internetmu terputus. Periksa koneksimu, lalu coba lagi.</p>"
@@ -5052,6 +5578,32 @@
         }
         function top7Teks(row) {
           return top7Arr(row).map(function (x) { return x.name; }).join(", ");
+        }
+        function jawabanObj(row) {
+          var ans = parseJson(row ? row.answers : null) || {};
+          return (typeof ans === "object" && !Array.isArray(ans)) ? ans : {};
+        }
+        function identitasObj(row) {
+          var idn = jawabanObj(row).identitas;
+          return (idn && typeof idn === "object") ? idn : {};
+        }
+        function tigaTahapObj(row) {
+          var t = jawabanObj(row).st30_tiga_tahap;
+          return (t && typeof t === "object") ? t : null;
+        }
+        function formatTanggal(v) {
+          if (!v) return "—";
+          var d = new Date(String(v) + "T00:00:00");
+          if (isNaN(d.getTime())) return String(v);
+          return d.toLocaleDateString("id-ID",
+            { day: "numeric", month: "long", year: "numeric" });
+        }
+        function profesiTeks(row) {
+          var idn = identitasObj(row);
+          if (idn.profesi === "Lainnya" && idn.profesi_lainnya) {
+            return idn.profesi_lainnya + " (Lainnya)";
+          }
+          return idn.profesi || "";
         }
         function kodeSesi() {
           try { return sessionStorage.getItem(SS_KEY) || ""; } catch (e) { return ""; }
@@ -5259,17 +5811,31 @@
               + "Muat ulang daftar atau longgarkan pencarian/saringan dulu.");
             return;
           }
-          var baris = [["Waktu", "Nama", "WhatsApp", "Email", "Paket", "7 Tipe Teratas"].map(csvSel).join(",")];
+          var baris = [["Waktu", "Nama", "WhatsApp", "Email", "Jenis Kelamin",
+            "Tanggal Lahir", "Organisasi / Perusahaan", "Profesi", "Provinsi",
+            "Kota / Kabupaten", "Paket", "7 Kekuatan Utama", "5 Area Lemah"]
+            .map(csvSel).join(",")];
           tampil.forEach(function (row) {
+            var idn = identitasObj(row);
+            var tiga = tigaTahapObj(row);
             baris.push([
               formatWaktu(waktuPeserta(row)),
               namaPeserta(row),
               waPeserta(row),
               ambil(row, ["email"]) || "",
+              idn.jenis_kelamin || "",
+              idn.tanggal_lahir || "",
+              idn.organisasi_perusahaan || "",
+              profesiTeks(row),
+              idn.provinsi || "",
+              idn.kota_kabupaten || ambil(row, ["city", "kota"]) || "",
               paketPeserta(row),
               top7Arr(row).map(function (x) {
                 return x.name + (x.score !== null ? " (" + x.score + ")" : "");
-              }).join("; ")
+              }).join("; "),
+              tiga && Array.isArray(tiga.tahap3_area_lemah)
+                ? tiga.tahap3_area_lemah.map(function (x) { return x.tipe; }).join("; ")
+                : ""
             ].map(csvSel).join(","));
           });
           var blob = new Blob(["\uFEFF" + baris.join("\r\n")], { type: "text/csv;charset=utf-8" });
@@ -5319,12 +5885,19 @@
             + " · TMA bersama Buna</p>";
 
           // Identitas
+          var idn = identitasObj(row);
+          var tigaTahap = tigaTahapObj(row);
           var identitas = [
             ["Nama", esc(namaPeserta(row))],
             ["WhatsApp", wa ? '<a href="https://wa.me/' + esc(waDigit) + '" target="_blank" rel="noopener">' + esc(wa) + "</a>" : "—"],
-            ["Email", esc(ambil(row, ["email"]) || "—")],
+            ["Email", esc(ambil(row, ["email"]) || idn.alamat_email || "—")],
+            ["Jenis Kelamin", esc(idn.jenis_kelamin || "—")],
+            ["Tanggal Lahir", esc(formatTanggal(idn.tanggal_lahir))],
             ["Usia", esc(ambil(row, ["age", "usia"]) != null ? ambil(row, ["age", "usia"]) + " tahun" : "—")],
-            ["Kota domisili", esc(ambil(row, ["city", "kota"]) || "—")],
+            ["Organisasi / Perusahaan", esc(idn.organisasi_perusahaan || "—")],
+            ["Profesi", esc(profesiTeks(row) || "—")],
+            ["Provinsi", esc(idn.provinsi || "—")],
+            ["Kota / Kabupaten", esc(idn.kota_kabupaten || ambil(row, ["city", "kota"]) || "—")],
             ["Paket", esc(paket || "—")],
             ["Versi instrumen", esc(ambil(row, ["instrument_version"]) || "—")],
             ["Mulai mengerjakan", esc(formatWaktu(ambil(row, ["started_at"])))],
@@ -5338,9 +5911,14 @@
           // 7 tipe teratas
           var top7 = top7Arr(row);
           if (top7.length) {
-            html += '<h4 class="st30-subhead">7 Tipe Kekuatan Teratas</h4>';
-            html += '<p class="st30-subnote">Skor tiap tipe dari ' + maksSkor
-              + '. Tipe dengan skor sama berarti setara.</p>';
+            html += '<h4 class="st30-subhead">'
+              + (tigaTahap ? "7 Kekuatan Utama (Tahap 2)" : "7 Tipe Kekuatan Teratas")
+              + "</h4>";
+            html += '<p class="st30-subnote">'
+              + (tigaTahap
+                  ? "Ditentukan peserta sendiri dari pilihan tahap 1; urutan mengikuti nomor pernyataan."
+                  : "Skor tiap tipe dari " + maksSkor + ". Tipe dengan skor sama berarti setara.")
+              + "</p>";
             html += '<div class="st30-tipe-list">' + top7.map(function (x) {
               var info = tipeInfo(x.name);
               var klaster = x.cluster || (info ? info.klaster : "");
@@ -5361,11 +5939,48 @@
             }).join("") + "</div>";
           }
 
+          // Pilihan tiga tahap ST-30 gratis
+          function daftarPilihanHtml(daftar, lemah) {
+            return '<div class="st30-tipe-list">' + daftar.map(function (x, i) {
+              var info = tipeInfo(x.tipe);
+              var klaster = x.klaster || (info ? info.klaster : "");
+              return '<article class="st30-tipe tanpa-skor">'
+                + '<span class="st30-rank' + (lemah ? " lemah" : "") + '">' + (i + 1) + "</span>"
+                + "<div><h4>" + esc(x.tipe) + "</h4>"
+                + (klaster ? '<p class="klaster">Klaster ' + esc(klaster)
+                    + (window.TMA_KLASTER && window.TMA_KLASTER[klaster]
+                      ? " — " + esc(window.TMA_KLASTER[klaster]) : "") + "</p>" : "")
+                + '<p class="st30-pernyataan-terpilih">Pernyataan ' + esc(x.no)
+                + ": &ldquo;" + esc(x.pernyataan || "") + "&rdquo;</p>"
+                + (info ? "<p>" + esc(info.desc) + "</p>" : "")
+                + "</div></article>";
+            }).join("") + "</div>";
+          }
+          if (tigaTahap && Array.isArray(tigaTahap.tahap3_area_lemah)
+              && tigaTahap.tahap3_area_lemah.length) {
+            html += '<h4 class="st30-subhead">5 Area Lemah (Tahap 3)</h4>';
+            html += '<p class="st30-subnote">Dipilih peserta dari pernyataan yang '
+              + "tidak terpilih di tahap 1, sebagai yang paling tidak sesuai.</p>";
+            html += daftarPilihanHtml(tigaTahap.tahap3_area_lemah, true);
+          }
+          if (tigaTahap && Array.isArray(tigaTahap.tahap1_pilihan)
+              && tigaTahap.tahap1_pilihan.length) {
+            html += '<h4 class="st30-subhead">Pilihan Tahap 1 ('
+              + tigaTahap.tahap1_pilihan.length + " Pernyataan)</h4>";
+            html += '<p class="st30-subnote">Pernyataan yang paling sesuai, terasa '
+              + "natural, dan sering dilakukan peserta.</p>";
+            html += '<ol class="pk-nilai-hasil">' + tigaTahap.tahap1_pilihan.map(function (x) {
+              return '<li><span class="pk-urutan-no">' + esc(x.no) + "</span>"
+                + "<span>" + esc(x.pernyataan || "")
+                + " <strong>(" + esc(x.tipe) + ")</strong></span></li>";
+            }).join("") + "</ol>";
+          }
+
           // Skor 30 tipologi
           var urutTipe = Object.keys(skorTipe).map(function (k) {
             return { nama: k, skor: Number(skorTipe[k]) || 0 };
           }).sort(function (a, b) { return b.skor - a.skor || a.nama.localeCompare(b.nama); });
-          if (urutTipe.length) {
+          if (!tigaTahap && urutTipe.length) {
             html += '<h4 class="st30-subhead">Skor 30 Tipologi</h4>';
             html += '<p class="st30-subnote">Diurutkan dari skor tertinggi (skala 0–' + maksSkor + ').</p>';
             html += '<div class="admin-skor-grid">' + urutTipe.map(function (r) {
@@ -5386,15 +6001,24 @@
             return { nama: k, nilai: Number(skorKlaster[k]) || 0 };
           }).sort(function (a, b) { return b.nilai - a.nilai; });
           if (urutKlaster.length) {
-            html += '<h4 class="st30-subhead">Profil Klaster</h4>';
-            html += '<p class="st30-subnote">Rata-rata skor tipe di tiap klaster (skala 0–' + maksSkor + ').</p>';
+            var maksKlaster = tigaTahap ? 7 : maksSkor;
+            html += '<h4 class="st30-subhead">'
+              + (tigaTahap ? "Sebaran Klaster 7 Kekuatan Utama" : "Profil Klaster") + "</h4>";
+            html += '<p class="st30-subnote">'
+              + (tigaTahap
+                  ? "Jumlah tipe kekuatan utama peserta di tiap klaster."
+                  : "Rata-rata skor tipe di tiap klaster (skala 0–" + maksSkor + ").")
+              + "</p>";
             html += '<div class="st30-klaster-list">' + urutKlaster.map(function (k) {
               return '<div class="st30-klaster-row">'
                 + '<span class="nama-klaster">' + esc(k.nama)
                 + (window.TMA_KLASTER && window.TMA_KLASTER[k.nama]
                     ? "<small>" + esc(window.TMA_KLASTER[k.nama]) + "</small>" : "") + "</span>"
-                + barHtml(k.nilai, maksSkor)
-                + '<span class="nilai-klaster">' + angkaTeks(k.nilai) + "/" + maksSkor + "</span>"
+                + barHtml(k.nilai, maksKlaster)
+                + '<span class="nilai-klaster">'
+                + (tigaTahap ? angkaTeks(k.nilai) + " tipe"
+                              : angkaTeks(k.nilai) + "/" + maksSkor)
+                + "</span>"
                 + "</div>";
             }).join("") + "</div>";
           }
@@ -5503,7 +6127,7 @@
             var kunciButir = Object.keys(ans).filter(function (k) { return /-\d+$/.test(k); });
             if (kunciButir.length) pernyataan = ans;
           }
-          if (pernyataan) {
+          if (!tigaTahap && pernyataan) {
             var namaTipe = (window.TMA_TIPE || []).map(function (t) { return t.nama; });
             if (!namaTipe.length) {
               var terlihat = {};
@@ -5593,8 +6217,10 @@
             return 1 + urutTipe.filter(function (x) { return x.skor > skor; }).length;
           }
           var top7 = top7Arr(row).map(function (x) {
-            var t = keTipe(x.name, x.score != null ? x.score : (skorTipe[x.name] || 0),
-              peringkatSkor(x.score != null ? x.score : (skorTipe[x.name] || 0)));
+            var t = tigaTahap
+              ? keTipe(x.name, null, x.rank)
+              : keTipe(x.name, x.score != null ? x.score : (skorTipe[x.name] || 0),
+                  peringkatSkor(x.score != null ? x.score : (skorTipe[x.name] || 0)));
             if (x.cluster) t.cluster = x.cluster;
             return t;
           });
@@ -5604,11 +6230,22 @@
             });
           }
 
+          var idn = identitasObj(row);
+          var tigaTahap = tigaTahapObj(row);
           var kontak = [];
-          if (waPeserta(row)) kontak.push(["WhatsApp", waPeserta(row)]);
-          if (ambil(row, ["email"])) kontak.push(["Email", ambil(row, ["email"])]);
+          if (waPeserta(row)) kontak.push(["Nomor Handphone / WhatsApp", waPeserta(row)]);
+          if (ambil(row, ["email"]) || idn.alamat_email) {
+            kontak.push(["Alamat Email", ambil(row, ["email"]) || idn.alamat_email]);
+          }
+          if (idn.jenis_kelamin) kontak.push(["Jenis Kelamin", idn.jenis_kelamin]);
+          if (idn.tanggal_lahir) kontak.push(["Tanggal Lahir", formatTanggal(idn.tanggal_lahir)]);
           if (ambil(row, ["age", "usia"]) != null) kontak.push(["Usia", ambil(row, ["age", "usia"]) + " tahun"]);
-          if (ambil(row, ["city", "kota"])) kontak.push(["Kota domisili", ambil(row, ["city", "kota"])]);
+          if (idn.organisasi_perusahaan) kontak.push(["Organisasi / Perusahaan", idn.organisasi_perusahaan]);
+          if (profesiTeks(row)) kontak.push(["Profesi", profesiTeks(row)]);
+          if (idn.provinsi) kontak.push(["Provinsi", idn.provinsi]);
+          if (idn.kota_kabupaten || ambil(row, ["city", "kota"])) {
+            kontak.push(["Kota / Kabupaten", idn.kota_kabupaten || ambil(row, ["city", "kota"])]);
+          }
 
           var data = {
             judul: "Detail Peserta " + (paket || "TMA"),
@@ -5616,13 +6253,21 @@
             nama: nama,
             tanggal: formatWaktu(waktuPeserta(row)),
             kontak: kontak,
-            intro: "Dokumen detail hasil asesmen peserta untuk keperluan admin dan persiapan konsultasi bersama Buna. Skor menunjukkan rasa senang dan energi yang dilaporkan peserta, bukan kemahiran saat ini; tipe dengan skor sama berarti setara.",
-            maksSkor: maksSkor,
+            intro: tigaTahap
+              ? "Dokumen detail hasil ST-30 tiga tahap peserta untuk keperluan admin dan persiapan konsultasi bersama Buna: 7 kekuatan utama dan 5 area lemah yang ditentukan sendiri oleh peserta dari 30 pernyataan."
+              : "Dokumen detail hasil asesmen peserta untuk keperluan admin dan persiapan konsultasi bersama Buna. Skor menunjukkan rasa senang dan energi yang dilaporkan peserta, bukan kemahiran saat ini; tipe dengan skor sama berarti setara.",
+            tanpaSkor: !!tigaTahap,
+            maksSkor: tigaTahap ? null : maksSkor,
             maksKlaster: maksSkor,
             top7: top7,
             skorTipe: skorTipe,
             glosarium: paket !== "ST-30",
-            caraBaca: [
+            caraBaca: tigaTahap ? [
+              "Kekuatan utama adalah wilayah natural peserta: aktivitas yang terasa sesuai dan sering dilakukannya.",
+              "Perhatikan polanya, bukan satu tipe saja: kombinasi 7 kekuatan utama dan sebaran klasternya menggambarkan gaya khas peserta berkontribusi.",
+              "Area lemah untuk dikelola, bukan dilawan: bukan tanda ketidakmampuan; pertimbangkan dukungan orang lain atau pembagian tugas.",
+              "Urutan di dalam tiap kelompok mengikuti nomor pernyataan, bukan peringkat mutlak."
+            ] : [
               "Skor tinggi = menghidupkan. Skor menunjukkan rasa senang dan energi peserta, bukan kemahirannya saat ini.",
               "Perhatikan polanya, bukan satu tipe saja: kombinasi 7 tipe teratas, tipe pendukung, dan klaster terkuat menggambarkan gaya khas peserta berkontribusi.",
               "Skor sama berarti setara; urutan di antara tipe berskor sama bukan peringkat mutlak.",
@@ -5643,11 +6288,43 @@
             .filter(function (k) { return skorKlaster[k] != null; });
           if (!urutanKlaster.length) urutanKlaster = Object.keys(skorKlaster);
           if (urutanKlaster.length) {
-            data.klaster = urutanKlaster.map(function (k) {
+            var daftarKlaster = urutanKlaster.map(function (k) {
               return { nama: k,
                        desc: window.TMA_KLASTER && window.TMA_KLASTER[k] ? window.TMA_KLASTER[k] : "",
                        nilai: Number(skorKlaster[k]) || 0 };
             });
+            if (tigaTahap) data.klasterSebaran = daftarKlaster;
+            else data.klaster = daftarKlaster;
+          }
+          if (tigaTahap) {
+            if (Array.isArray(tigaTahap.tahap3_area_lemah)) {
+              data.areaLemah = tigaTahap.tahap3_area_lemah.map(function (x, i) {
+                var t = keTipe(x.tipe, null, i + 1);
+                if (x.klaster) t.cluster = x.klaster;
+                t.desc = "“" + (x.pernyataan || "") + "” " + (t.desc || "");
+                t.labelAktivitas = "Aktivitas terkait";
+                t.labelSaran = "Cara mengelola";
+                t.saran = "Kelola wilayah ini dengan dukungan orang lain dan pembagian peran yang jelas, bukan dengan memaksakan diri.";
+                return t;
+              });
+            }
+            if (Array.isArray(tigaTahap.tahap1_pilihan)) {
+              data.pilihanTahap1 = tigaTahap.tahap1_pilihan.map(function (x) {
+                return x.no + ". " + (x.pernyataan || "") + " (" + x.tipe + ")";
+              });
+            }
+            // Pernyataan terpilih ikut di kartu kekuatan utama.
+            if (Array.isArray(tigaTahap.tahap2_kekuatan_utama)) {
+              var pernyataanUtama = {};
+              tigaTahap.tahap2_kekuatan_utama.forEach(function (x) {
+                pernyataanUtama[x.tipe] = x.pernyataan || "";
+              });
+              data.top7.forEach(function (t) {
+                if (pernyataanUtama[t.name]) {
+                  t.desc = "“" + pernyataanUtama[t.name] + "” " + (t.desc || "");
+                }
+              });
+            }
           }
           if (Array.isArray(ans.nilai_hidup) && ans.nilai_hidup.length) {
             data.nilaiHidup = ans.nilai_hidup.slice();
@@ -5687,7 +6364,7 @@
               dukungan: ans.rencana_aksi.dukungan || ""
             };
           }
-          if (urutTipe.length) {
+          if (!tigaTahap && urutTipe.length) {
             data.skor30 = urutTipe.map(function (r) {
               var info = tipeInfo(r.nama);
               return { nama: r.nama, klaster: info ? info.klaster : "", skor: r.skor };
@@ -5699,7 +6376,7 @@
           } else if (Object.keys(ans).some(function (k) { return /-\d+$/.test(k); })) {
             pernyataan = ans;
           }
-          if (pernyataan) {
+          if (!tigaTahap && pernyataan) {
             var namaTipe = (window.TMA_TIPE || []).map(function (t) { return t.nama; });
             data.jawaban = namaTipe.map(function (nm) {
               var nilai = [1, 2, 3].map(function (n) { return pernyataan[nm + "-" + n]; })
