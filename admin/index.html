@@ -75,7 +75,13 @@ header.topbar{position:sticky;top:0;z-index:30;background:var(--navy);color:#fff
 .icon-btn svg{width:22px;height:22px}
 .badge{position:absolute;top:-2px;right:-2px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--pink);color:#fff;font-size:.72rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--navy)}
 #offlineBar{background:var(--warn-bg);color:var(--warn);text-align:center;font-size:.88rem;font-weight:700;padding:9px 16px}
-main{padding:18px 0 calc(108px + var(--bottom-pad))}
+/* Ruang bawah harus melebihi tinggi tabbar tetap (+ safe-area) agar kartu
+   terakhir & tombol hapus bisa digulir utuh ke atas navigasi.
+   Selektor main.wrap wajib: .wrap{padding:0 16px} lebih spesifik dari main{…}
+   sehingga padding-bottom lama tertimpa jadi 0 — itulah penyebab daftar
+   paling bawah tertutup tabbar. */
+html{scroll-padding-bottom:calc(120px + var(--bottom-pad))}
+main.wrap{padding:18px 16px calc(120px + var(--bottom-pad))}
 .view h2{font-size:1.3rem;margin-bottom:4px}
 .view .sub{color:var(--muted);font-size:.92rem;margin-bottom:16px}
 
